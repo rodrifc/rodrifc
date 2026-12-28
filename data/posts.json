@@ -220,5 +220,22 @@
     ],
     "heroImage": "assets/img/posts/webs/web-estudioppa/cover.jpg",
     "contentHtml": "<p>Captura íntegra de la portada de acceso (index.html) y la página principal (page1.html) diseñadas para Estudio Peña Pereira de Azevedo &amp; Asociados.</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Portada</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p01-s01.jpg\" alt=\"Portada\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Principal</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p02-s01.jpg\" alt=\"Principal\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p02-s02.jpg\" alt=\"Principal\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p02-s03.jpg\" alt=\"Principal\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
+  },
+  {
+    "id": "web-one-telefonia",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Web",
+    "date": "2022",
+    "readingTime": "Diseño Web",
+    "title": "Web \"One Telefonía\"",
+    "excerpt": "Diseño web modular comercial para One Telefonía, Agente oficial Movistar.",
+    "tags": [
+      "Diseño Web",
+      "One Telefonía",
+      "HTML5"
+    ],
+    "heroImage": "assets/img/posts/webs/web-onetelefonia/cover.jpg",
+    "contentHtml": "<p>Muestra visual completa del inicio y las secciones principales para One Telefonía.</p>\n<div class=\"web-showcase\">\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\n  <div class=\"web-showcase__stack\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p01-s03.jpg\" alt=\"Inicio\" loading=\"lazy\">\n  </div>\n</div>\n<div class=\"web-showcase\">\n  <div class=\"web-showcase__bar\"><span>02 · Fibra Optica</span><span>fibra-optica.html · 1440px</span></div>\n  <div class=\"web-showcase__stack\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p02-s01.jpg\" alt=\"Fibra Optica\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p02-s02.jpg\" alt=\"Fibra Optica\" loading=\"lazy\">\n  </div>\n</div>\n<div class=\"web-showcase\">\n  <div class=\"web-showcase__bar\"><span>03 · Movistar TV</span><span>movistarTV.html · 1440px</span></div>\n  <div class=\"web-showcase__stack\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p03-s01.jpg\" alt=\"Movistar TV\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p03-s02.jpg\" alt=\"Movistar TV\" loading=\"lazy\">\n  </div>\n</div>\n"
   }
 ]
