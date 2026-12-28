@@ -118,5 +118,22 @@
     ],
     "heroImage": "assets/img/posts/2023-the-gasparis-rio.jpg",
     "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2023-the-gasparis-rio.jpg\" alt=\"THE GASPARIS Aventuras no RIO\"></figure>"
+  },
+  {
+    "id": "2022-messi",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2022-12",
+    "readingTime": "Arte digital",
+    "title": "Messi — 2022",
+    "excerpt": "Composición digital realizada en 2022.",
+    "tags": [
+      "Diseño Gráfico",
+      "Arte Digital",
+      "2022"
+    ],
+    "heroImage": "assets/img/posts/2022-messi.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2022-messi.jpg\" alt=\"Messi 2022\"></figure>"
   }
 ]
