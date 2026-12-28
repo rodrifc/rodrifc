@@ -306,5 +306,22 @@
     ],
     "heroImage": "assets/img/posts/webs/web-insetec/cover.jpg",
     "contentHtml": "<p>Recorrido visual del inicio y secciones destacadas (Soluciones TI, Casos de Éxito y Tecnologías Aliadas) del sitio diseñado para Insetec Informática.</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-insetec/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/web-insetec/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Soluciones TI</span><span>page14.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-insetec/p02-s01.jpg\" alt=\"Soluciones TI\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>03 · Casos de Exito</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-insetec/p03-s01.jpg\" alt=\"Casos de Exito\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>04 · Tecnologias Aliadas</span><span>page11.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-insetec/p04-s01.jpg\" alt=\"Tecnologias Aliadas\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/web-insetec/p04-s02.jpg\" alt=\"Tecnologias Aliadas\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
+  },
+  {
+    "id": "tarjeta-fin-de-ano-insetec-2019",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2019-12",
+    "readingTime": "Pieza gráfica",
+    "title": "Tarjeta Fin de Año — Insetec 2019",
+    "excerpt": "Diseño de tarjeta institucional de fin de año 2019 para Insetec Informática.",
+    "tags": [
+      "Insetec",
+      "Diseño Gráfico",
+      "Tarjetas"
+    ],
+    "heroImage": "assets/img/posts/tarjeta-insetec-2019.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2019.jpg\" alt=\"Tarjeta Fin de Año Insetec 2019\"></figure>"
   }
 ]
