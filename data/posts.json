@@ -1,5 +1,20 @@
 [
   {
+    "id": "trailer-la-ultima-noche-de-la-fortuna-bellucci",
+    "status": "published",
+    "format": "video",
+    "formatLabel": "Video",
+    "date": "2024-10",
+    "readingTime": "3 min",
+    "title": "Trailer \"La última noche de la fortuna Bellucci\"",
+    "excerpt": "Edición de video temático para la Murder Party \"La última noche de la fortuna Bellucci\" celebrada en Octubre de 2024.",
+    "tags": [],
+    "heroImage": "assets/img/posts/trailer-la-ultima-noche-de-la-fortuna-bellucci-hero-my78595x.jpg",
+    "heroCaption": "",
+    "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/eVnUc4Rbba4",
+    "contentHtml": "Edición de video temático para la Murder Party \"La última noche de la fortuna Bellucci\" celebrada en Octubre de 2024.<p></p><div><br></div><div><div class=\"video-frame\"><iframe src=\"https://www.youtube-nocookie.com/embed/eVnUc4Rbba4\" title=\"Video de YouTube\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen=\"\"></iframe></div><p><br></p></div>"
+  },
+  {
     "id": "2026-cumple-augusto",
     "status": "published",
     "format": "design",
