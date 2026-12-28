@@ -152,5 +152,22 @@
     ],
     "heroImage": "assets/img/posts/tarjeta-insetec-2022-a.jpg",
     "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2022-a.jpg\" alt=\"Tarjeta Fin de Año Insetec 2022 — Formato A\"><figcaption>Formato A</figcaption></figure><figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2022-b.jpg\" alt=\"Tarjeta Fin de Año Insetec 2022 — Formato B\"><figcaption>Formato B</figcaption></figure>"
+  },
+  {
+    "id": "salud-ar-sedici",
+    "status": "published",
+    "format": "academic",
+    "formatLabel": "Académico",
+    "date": "2022-11",
+    "readingTime": "SEDICI · UNLP",
+    "title": "Salud.ar — Tesis de Grado en Diseño Multimedial",
+    "excerpt": "Trabajo final de la Licenciatura en Diseño Multimedial (Facultad de Artes, Universidad Nacional de La Plata). Disponible en el repositorio institucional SEDICI.",
+    "tags": [
+      "Tesis",
+      "UNLP",
+      "Diseño Multimedial"
+    ],
+    "heroImage": "assets/img/posts/salud-ar-sedici-hero-my4i3pyc.jpg",
+    "externalUrl": "https://sedici.unlp.edu.ar/handle/10915/147310"
   }
 ]
