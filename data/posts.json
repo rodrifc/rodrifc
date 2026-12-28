@@ -237,5 +237,23 @@
     ],
     "heroImage": "assets/img/posts/webs/web-onetelefonia/cover.jpg",
     "contentHtml": "<p>Muestra visual completa del inicio y las secciones principales para One Telefonía.</p>\n<div class=\"web-showcase\">\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\n  <div class=\"web-showcase__stack\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p01-s03.jpg\" alt=\"Inicio\" loading=\"lazy\">\n  </div>\n</div>\n<div class=\"web-showcase\">\n  <div class=\"web-showcase__bar\"><span>02 · Fibra Optica</span><span>fibra-optica.html · 1440px</span></div>\n  <div class=\"web-showcase__stack\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p02-s01.jpg\" alt=\"Fibra Optica\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p02-s02.jpg\" alt=\"Fibra Optica\" loading=\"lazy\">\n  </div>\n</div>\n<div class=\"web-showcase\">\n  <div class=\"web-showcase__bar\"><span>03 · Movistar TV</span><span>movistarTV.html · 1440px</span></div>\n  <div class=\"web-showcase__stack\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p03-s01.jpg\" alt=\"Movistar TV\" loading=\"lazy\">\n    <img src=\"../assets/img/posts/webs/web-onetelefonia/p03-s02.jpg\" alt=\"Movistar TV\" loading=\"lazy\">\n  </div>\n</div>\n"
+  },
+  {
+    "id": "2022-yuri",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2022 12",
+    "readingTime": "Arte digital + Timelapse",
+    "title": "Yuri",
+    "excerpt": "Composición de ensamble para tarjeta conmemorativa. Timelapse del proceso de construcción.",
+    "tags": [
+      "Diseño Gráfico",
+      "Arte Digital",
+      "Timelapse",
+      "2022"
+    ],
+    "heroImage": "assets/img/posts/2022-yuri.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2022-yuri.jpg\" alt=\"Yuri 2022 — Composición final\"><figcaption>Composición final</figcaption></figure><h2>Timelapse del proceso</h2><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/2022-yuri-timelapse.mp4\"></video></div>"
   }
 ]
