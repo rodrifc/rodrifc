@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://canas.com.ar/sitemap.xml

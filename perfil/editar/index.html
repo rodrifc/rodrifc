@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editar Perfil — canas.com.ar</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rfc-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/editor.css">
+</head>
+<body class="world-editor">
+  <main>
+    <!-- Password Gate -->
+    <section class="auth-gate" id="auth-gate">
+      <div class="auth-card">
+        <span class="eyebrow">ACCESO RESTRINGIDO</span>
+        <h1>Modo Edición · Perfil</h1>
+        <p>Ingresá tu usuario y clave de edición para modificar tu foto, encabezado, experiencia, formación, certificaciones, stack y publicaciones.</p>
+
+        <form class="form-grid" id="auth-form" autocomplete="off">
+          <div class="field">
+            <label for="auth-user">Usuario</label>
+            <input id="auth-user" type="text" required placeholder="Usuario de edición" autocomplete="username" autofocus>
+          </div>
+          <div class="field">
+            <label for="auth-password">Clave de acceso</label>
+            <input id="auth-password" type="password" required placeholder="••••••••••••••••" autocomplete="current-password">
+          </div>
+          <div class="form-status" id="auth-status" role="alert"></div>
+          <button type="submit" class="btn-primary" id="auth-submit" style="width:100%;">Desbloquear editor</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Full CRUD Editor (hidden until unlocked) -->
+    <div id="editor-app" style="display:none;">
+      <div class="editor-topbar">
+        <div class="container editor-topbar__inner">
+          <div>
+            <span class="mono" style="font-size:0.72rem; color:var(--accent); letter-spacing:0.08em;">MODO EDICIÓN ACTIVO</span>
+            <div class="editor-status" id="editor-status">Cambios sin guardar</div>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="btn-primary" id="btn-save">Guardar cambios</button>
+            <button type="button" class="btn-ghost" id="btn-export">Descargar cv.json</button>
+            <a class="btn-ghost" href="../">Ver Perfil ↗</a>
+            <button type="button" class="btn-ghost" id="btn-logout">Bloquear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-wrap">
+        <!-- 00. Photo & Headline -->
+        <section class="ed-section">
+          <div class="ed-section__head">
+            <div>
+              <span class="eyebrow">00 · IDENTIDAD</span>
+              <h2>Foto de Perfil &amp; Encabezado</h2>
+            </div>
+          </div>
+
+          <div class="avatar-editor">
+            <div class="avatar-preview">
+              <img id="ed-avatar-preview" src="../../assets/img/portrait-bw.jpg" alt="Vista previa foto de perfil">
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div class="ed-field">
+                <label for="ed-avatar-file">Reemplazar foto de perfil (recorte cuadrado automático + B&amp;N)</label>
+                <input id="ed-avatar-file" type="file" accept="image/jpeg,image/png,image/webp">
+              </div>
+              <span class="mono" id="ed-avatar-note" style="font-size:0.72rem; color:var(--ink-muted);">JPG/PNG/WebP · Se recorta al centro en 480×480 px al guardar.</span>
+            </div>
+          </div>
+
+          <div class="ed-grid-2">
+            <div class="ed-field">
+              <label for="ed-name">Nombre visible</label>
+              <input id="ed-name" type="text">
+            </div>
+            <div class="ed-field">
+              <label for="ed-location">Ubicación</label>
+              <input id="ed-location" type="text">
+            </div>
+          </div>
+          <div class="ed-field" style="margin-top:0.85rem;">
+            <label for="ed-titles">Líneas de presentación (una por renglón)</label>
+            <textarea id="ed-titles"></textarea>
+          </div>
+        </section>
+
+        <!-- 01. Experience -->
+        <section class="ed-section">
+          <div class="ed-section__head">
+            <div>
+              <span class="eyebrow">01 · HISTORIA LABORAL</span>
+              <h2>Experiencia Profesional</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="add-exp">+ Agregar experiencia</button>
+          </div>
+          <div class="ed-list" id="ed-exp-list"></div>
+        </section>
+
+        <!-- 02. Education -->
+        <section class="ed-section">
+          <div class="ed-section__head">
+            <div>
+              <span class="eyebrow">02 · PERFIL ACADÉMICO</span>
+              <h2>Formación &amp; Distinciones</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="add-edu">+ Agregar formación</button>
+          </div>
+          <div class="ed-list" id="ed-edu-list"></div>
+        </section>
+
+        <!-- 03. Certifications -->
+        <section class="ed-section">
+          <div class="ed-section__head">
+            <div>
+              <span class="eyebrow">03 · ACREDITACIONES</span>
+              <h2>Certificaciones Microsoft</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="add-cert">+ Agregar certificación</button>
+          </div>
+          <div class="ed-list" id="ed-cert-list"></div>
+        </section>
+
+        <!-- 04. Stack -->
+        <section class="ed-section">
+          <div class="ed-section__head">
+            <div>
+              <span class="eyebrow">04 · TECNOLOGÍAS</span>
+              <h2>Grupos de Stack</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="add-stack">+ Agregar grupo</button>
+          </div>
+          <div class="ed-list" id="ed-stack-list"></div>
+        </section>
+
+        <!-- 05. SEDICI -->
+        <section class="ed-section">
+          <div class="ed-section__head">
+            <div>
+              <span class="eyebrow">05 · REPOSITORIO UNLP</span>
+              <h2>Publicaciones en SEDICI</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="add-sedici">+ Agregar publicación</button>
+          </div>
+          <div class="ed-list" id="ed-sedici-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../../assets/js/perfil-editor.js"></script>
+</body>
+</html>

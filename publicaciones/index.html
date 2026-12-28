@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicaciones — Rodrigo Cañas</title>
+  <meta name="description" content="Artículos, diseños, sitios web, videos y publicaciones académicas de Rodrigo Cañas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Publicaciones — Rodrigo Cañas">
+  <meta property="og:description" content="Archivo editorial, diseño, videos y repositorio académico de Rodrigo Cañas.">
+  <link rel="icon" type="image/svg+xml" href="../assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rfc-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/publicaciones.css">
+</head>
+<body class="world-publicaciones">
+  <!-- Subtle Living Ambient Atmosphere behind Frosted Glass -->
+  <div class="pub-ambient" aria-hidden="true">
+    <div class="pub-orb pub-orb--a"></div>
+    <div class="pub-orb pub-orb--b"></div>
+  </div>
+
+  <main>
+    <div id="pub-index-shell">
+      <div class="pub-column">
+        <!-- Masthead -->
+        <header class="pub-header">
+          <span class="pub-header__kicker">PUBLICACIONES · ARCHIVO EDITORIAL</span>
+          <div class="pub-header__row">
+            <h1 class="pub-header__title">Publicaciones</h1>
+            <span class="pub-header__count" id="pub-count">00 piezas</span>
+          </div>
+          <p class="pub-header__desc">Artículos, piezas de diseño, webs, videos y publicaciones.</p>
+        </header>
+
+        <!-- 1. Unified Filter Controls FIRST: Format Tabs + Year Selector + Live Search -->
+        <div class="pub-controls-row">
+          <nav class="pub-filters-dock" id="pub-filters" role="tablist" aria-label="Filtrar publicaciones por formato">
+            <span class="pub-filter-indicator" id="pub-filter-indicator" aria-hidden="true"></span>
+            <button type="button" class="pub-filter-tab is-active" data-filter="all">Todo</button>
+            <button type="button" class="pub-filter-tab" data-filter="design">Diseño &amp; Web</button>
+            <button type="button" class="pub-filter-tab" data-filter="article">Artículos</button>
+            <button type="button" class="pub-filter-tab" data-filter="video">Videos</button>
+            <button type="button" class="pub-filter-tab" data-filter="academic">Académico</button>
+          </nav>
+
+          <div class="pub-right-filters">
+            <select id="pub-year-select" class="pub-year-select" aria-label="Filtrar por año">
+              <option value="all">Todos los años</option>
+            </select>
+            <div class="pub-search-box">
+              <input type="search" id="pub-search-input" placeholder="Buscar título, tema..." aria-label="Buscar publicaciones">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Top 3 Most Recent (1 Lead + 2 chronological pair) -->
+        <section class="pub-grid pub-grid--top" id="posts-list-top" aria-label="Publicaciones más recientes"></section>
+
+        <!-- 3. Continuous Smooth Discovery Carousel (after the 3 newest items) -->
+        <section class="pub-discovery" id="pub-discovery" aria-label="Descubrimiento aleatorio del archivo">
+          <div class="pub-discovery__bar">
+            <div>
+              <span class="pub-discovery__label">ARCHIVO VIVO · DESCUBRIMIENTO ALEATORIO</span>
+              <span class="pub-discovery__sub">Publicaciones de distintas épocas y categorías en recorrido continuo</span>
+            </div>
+            <div class="pub-discovery__controls">
+              <button type="button" class="pub-disc-btn" id="disc-shuffle" title="Mezclar nueva selección aleatoria">↻ Mezclar</button>
+              <button type="button" class="pub-disc-icon" id="disc-prev" aria-label="Desplazar izquierda">←</button>
+              <button type="button" class="pub-disc-icon" id="disc-next" aria-label="Desplazar derecha">→</button>
+            </div>
+          </div>
+
+          <div class="pub-carousel-wrap" id="disc-wrap">
+            <div class="pub-carousel-track" id="disc-track"></div>
+          </div>
+        </section>
+
+        <!-- 4. Continuing Chronological Archive Grid (10 more on Page 1 => 13 total; 12 on Pages 2+) -->
+        <section class="pub-grid pub-grid--rest" id="posts-list-rest" aria-label="Archivo cronológico"></section>
+
+        <!-- 5. Clean Pagination Bar -->
+        <nav class="pub-pagination" id="pub-pagination" aria-label="Paginación de publicaciones"></nav>
+      </div>
+    </div>
+
+    <!-- Full Medium/WordPress Reader View -->
+    <section class="pub-reader" id="reader-panel" aria-live="polite">
+      <div class="pub-reader__nav">
+        <button type="button" class="btn-ghost" id="close-reader">← Volver a Publicaciones</button>
+      </div>
+      <article id="reader-article"></article>
+    </section>
+  </main>
+
+  <script type="module" src="../assets/js/publicaciones.js"></script>
+</body>
+</html>

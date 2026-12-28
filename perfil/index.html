@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Interactivo — Rodrigo Cañas</title>
+  <meta name="description" content="Currículum Vitae interactivo en HTML de Rodrigo Facundo Cañas. Especialista en Infraestructura IT y Licenciado y Profesor en Diseño Multimedial (UNLP).">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="CV Interactivo — Rodrigo Cañas">
+  <meta property="og:description" content="Trayectoria profesional IT, formación académica UNLP, docencia y certificaciones Microsoft.">
+  <link rel="icon" type="image/svg+xml" href="../assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rfc-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/perfil.css">
+</head>
+<body class="world-perfil">
+  <main>
+    <div class="cv-shell">
+      <!-- Left Sticky Dossier Sidebar -->
+      <aside class="cv-aside" aria-label="Resumen e índice del CV">
+        <div class="cv-aside__top">
+          <div class="cv-avatar">
+            <img id="cv-avatar-img" src="../assets/img/portrait-bw.jpg" alt="Retrato de Rodrigo Cañas" loading="eager">
+          </div>
+          <div>
+            <h1 class="cv-aside__name" id="cv-name">Rodrigo Cañas</h1>
+            <div class="cv-aside__loc" id="cv-location">Buenos Aires, AR</div>
+          </div>
+        </div>
+
+        <ul class="cv-aside__titles" id="cv-titles">
+          <li>Profesional IT</li>
+          <li>Lic. y Prof. en Diseño Multimedial</li>
+          <li>MCSA · MCTS · MCITP · MCP</li>
+        </ul>
+
+        <nav class="cv-toc" aria-label="Secciones del CV">
+          <a href="#experiencia"><span>01 · Experiencia</span><span id="toc-exp-count">14</span></a>
+          <a href="#formacion"><span>02 · Formación</span><span id="toc-edu-count">06</span></a>
+          <a href="#certificaciones"><span>03 · Certificaciones</span><span id="toc-cert-count">04</span></a>
+          <a href="#tecnologias"><span>04 · Tecnologías</span><span id="toc-stack-count">04</span></a>
+          <a href="#sedici"><span>05 · SEDICI</span><span id="toc-sedici-count">03</span></a>
+        </nav>
+
+        <div class="cv-aside__actions">
+          <button type="button" class="btn-ghost" id="cv-print-btn" style="justify-content:center;">Imprimir / Guardar PDF</button>
+          <button type="button" class="btn-primary" data-open-contact style="width:100%;">Enviar mensaje</button>
+        </div>
+      </aside>
+
+      <!-- Right Interactive CV Document -->
+      <div class="cv-doc">
+        <!-- 01. Experience -->
+        <section id="experiencia">
+          <div class="cv-section-head">
+            <div>
+              <span class="eyebrow">01 · HISTORIA LABORAL (2005 — PRESENTE)</span>
+              <h2>Experiencia Profesional</h2>
+            </div>
+            <button type="button" class="btn-ghost" id="cv-toggle-all">Expandir todo</button>
+          </div>
+
+          <div class="cv-toolbar">
+            <div class="filter-pills" id="cv-filters" role="tablist" aria-label="Filtrar por disciplina">
+              <button type="button" class="filter-btn is-active" data-filter="all">Todo</button>
+              <button type="button" class="filter-btn" data-filter="it">Infraestructura IT</button>
+              <button type="button" class="filter-btn" data-filter="design">Diseño &amp; Web</button>
+              <button type="button" class="filter-btn" data-filter="teaching">Docencia</button>
+            </div>
+
+            <div class="cv-search">
+              <input type="search" id="cv-search-input" placeholder="Filtrar por rol, empresa o tecnología..." aria-label="Filtrar experiencia">
+            </div>
+          </div>
+
+          <div class="cv-count" id="cv-count" style="margin-bottom:0.85rem;"></div>
+          <div class="cv-timeline" id="cv-timeline"></div>
+        </section>
+
+        <!-- 02. Education & Honors -->
+        <section id="formacion">
+          <div class="cv-section-head">
+            <div>
+              <span class="eyebrow">02 · PERFIL ACADÉMICO Y RECONOCIMIENTOS</span>
+              <h2>Formación &amp; Distinciones</h2>
+            </div>
+          </div>
+          <div class="edu-grid" id="edu-grid"></div>
+        </section>
+
+        <!-- 03. Microsoft Certifications -->
+        <section id="certificaciones">
+          <div class="cv-section-head">
+            <div>
+              <span class="eyebrow">03 · ACREDITACIONES TÉCNICAS</span>
+              <h2>Certificaciones Microsoft</h2>
+            </div>
+          </div>
+          <div class="certs-strip" id="certs-strip" style="margin-top:0;"></div>
+        </section>
+
+        <!-- 04. Stack Matrix (Interactive cross-filter with CV) -->
+        <section id="tecnologias">
+          <div class="cv-section-head">
+            <div>
+              <span class="eyebrow">04 · STACK &amp; HERRAMIENTAS</span>
+              <h2>Tecnologías</h2>
+            </div>
+            <span class="mono" style="font-size:0.72rem; color:var(--ink-muted);">Clic en una tecnología para filtrar experiencia</span>
+          </div>
+          <div class="stack-grid" id="stack-grid"></div>
+        </section>
+
+        <!-- 05. SEDICI -->
+        <section id="sedici">
+          <div class="cv-section-head">
+            <div>
+              <span class="eyebrow">05 · REPOSITORIO INSTITUCIONAL UNLP</span>
+              <h2>Publicaciones en SEDICI</h2>
+            </div>
+          </div>
+          <div class="sedici-list" id="sedici-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../assets/js/perfil.js"></script>
+</body>
+</html>

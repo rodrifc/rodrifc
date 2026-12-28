@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Editar Publicaciones — canas.com.ar</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rfc-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/editor.css">
+  <link rel="stylesheet" href="../../assets/css/post-editor.css">
+</head>
+<body class="world-editor">
+  <main>
+    <!-- Shared PBKDF2 Password Gate -->
+    <section class="auth-gate" id="auth-gate">
+      <div class="auth-card">
+        <span class="eyebrow">ACCESO RESTRINGIDO</span>
+        <h1>Editor de Publicaciones</h1>
+        <p>Ingresá tu usuario y clave de edición para gestionar publicaciones, cambiar estados y editar contenido.</p>
+
+        <form class="form-grid" id="auth-form" autocomplete="off">
+          <div class="field">
+            <label for="auth-user">Usuario</label>
+            <input id="auth-user" type="text" required placeholder="Usuario de edición" autocomplete="username" autofocus>
+          </div>
+          <div class="field">
+            <label for="auth-password">Clave de acceso</label>
+            <input id="auth-password" type="password" required placeholder="••••••••••••••••" autocomplete="current-password">
+          </div>
+          <div class="form-status" id="auth-status" role="alert"></div>
+          <button type="submit" class="btn-primary" id="auth-submit" style="width:100%;">Desbloquear editor</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Rich Publications Studio -->
+    <div id="editor-app" style="display:none;">
+      <div class="editor-topbar">
+        <div class="container editor-topbar__inner">
+          <div>
+            <span class="mono" style="font-size:0.72rem; color:var(--accent); letter-spacing:0.08em;">EDITOR EDITORIAL ACTIVO</span>
+            <div class="editor-status" id="editor-status">Listo para editar</div>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="btn-primary" id="btn-save">Guardar cambios</button>
+            <button type="button" class="btn-ghost" id="btn-export">Descargar archivos</button>
+            <a class="btn-ghost" href="../">Ver Publicaciones ↗</a>
+            <a class="btn-ghost" href="../../perfil/editar/">Editar Perfil</a>
+            <button type="button" class="btn-ghost" id="btn-logout">Bloquear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-ed-layout">
+        <!-- Left Sidebar: Searchable Filterable List of Posts -->
+        <aside class="pub-ed-sidebar">
+          <button type="button" class="btn-primary" id="btn-new-post" style="width:100%;">+ Nueva publicación</button>
+
+          <input type="search" id="sidebar-search" class="pub-ed-search" placeholder="Buscar título, año, tag..." aria-label="Buscar en la lista">
+
+          <div class="pub-ed-status-tabs" id="sidebar-status-tabs" role="tablist" aria-label="Filtrar por estado">
+            <button type="button" class="pub-ed-stab is-active" data-sfilter="all">Todas <span id="cnt-all">0</span></button>
+            <button type="button" class="pub-ed-stab" data-sfilter="published">Publicadas <span id="cnt-pub">0</span></button>
+            <button type="button" class="pub-ed-stab" data-sfilter="draft">Borradores <span id="cnt-draft">0</span></button>
+          </div>
+
+          <div class="pub-ed-list" id="pub-ed-list"></div>
+        </aside>
+
+        <!-- Right Main Form + Rich Text Editor -->
+        <section class="pub-ed-main" id="pub-ed-main">
+          <!-- Review Walkthrough & Publish/Draft Graphical Switch -->
+          <div class="pub-ed-reviewbar">
+            <div class="pub-ed-walk">
+              <button type="button" class="btn-ghost pub-ed-walk-btn" id="btn-prev-post" title="Publicación anterior">← Anterior</button>
+              <span class="pub-ed-walk-pos" id="walk-pos">1 / 1</span>
+              <button type="button" class="btn-ghost pub-ed-walk-btn" id="btn-next-post" title="Siguiente publicación">Siguiente →</button>
+            </div>
+
+            <div class="pub-status-toggle-wrap">
+              <span class="pub-status-badge" id="main-status-badge">BORRADOR</span>
+              <button type="button" class="pub-switch" id="main-status-switch" role="switch" aria-checked="false" aria-label="Cambiar entre borrador y publicado">
+                <span class="pub-switch__thumb"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode Switcher -->
+          <div class="ed-field">
+            <label>Tipo de publicación</label>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn is-active" data-mode="full">
+                <strong>Publicación completa (tipo WordPress / Medium)</strong>
+                <span>Imagen héroe gigante, cuerpo extenso, imágenes intercaladas y videos de YouTube.</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="external">
+                <strong>Enlace externo (tipo SEDICI)</strong>
+                <span>Título, bajada breve, etiquetas y link directo a otro sitio.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shared Metadata -->
+          <div class="ed-field">
+            <label for="p-title">Título</label>
+            <input id="p-title" type="text" placeholder="Título de la publicación">
+          </div>
+
+          <div class="ed-grid-3">
+            <div class="ed-field">
+              <label for="p-format">Formato</label>
+              <select id="p-format">
+                <option value="design">Diseño &amp; Web</option>
+                <option value="article">Artículo</option>
+                <option value="video">Video</option>
+                <option value="note">Nota</option>
+                <option value="academic">Académico</option>
+              </select>
+            </div>
+            <div class="ed-field">
+              <label for="p-date">Fecha / Año</label>
+              <input id="p-date" type="text" placeholder="Ej: 2026-12 o 2026">
+            </div>
+            <div class="ed-field">
+              <label for="p-reading">Subdato / Tiempo de lectura</label>
+              <input id="p-reading" type="text" placeholder="Ej: 5 min · o SEDICI · UNLP">
+            </div>
+          </div>
+
+          <div class="ed-field">
+            <label for="p-excerpt">Bajada breve (resumen visible en el índice y subtítulo)</label>
+            <textarea id="p-excerpt" style="min-height:68px;" placeholder="Una o dos líneas presentando la pieza..."></textarea>
+          </div>
+
+          <div class="ed-grid-2">
+            <div class="ed-field">
+              <label for="p-tags">Etiquetas / Tags (separadas por coma)</label>
+              <input id="p-tags" type="text" placeholder="Ej: Tecnología, Diseño, UNLP">
+            </div>
+            <div class="ed-field">
+              <label for="p-id">Slug / Identificador de URL (#slug)</label>
+              <input id="p-id" type="text" placeholder="mi-publicacion">
+            </div>
+          </div>
+
+          <!-- Shared Cover / Hero Image (works for BOTH external links and full articles) -->
+          <div class="hero-uploader">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <span class="mono" style="font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-secondary);">Imagen de portada / héroe gigante</span>
+              <button type="button" class="ed-mini-btn ed-mini-btn--danger" id="btn-clear-hero">Quitar imagen</button>
+            </div>
+            <div class="hero-uploader__preview" id="hero-preview-box">
+              <img id="hero-preview-img" src="" alt="Vista previa imagen de portada">
+            </div>
+            <div class="ed-grid-2">
+              <div class="ed-field">
+                <label for="p-hero-file">Subir imagen desde tu PC</label>
+                <input id="p-hero-file" type="file" accept="image/jpeg,image/png,image/webp">
+              </div>
+              <div class="ed-field">
+                <label for="p-hero-url">O ruta / URL de imagen</label>
+                <input id="p-hero-url" type="text" placeholder="assets/img/posts/... o https://...">
+              </div>
+            </div>
+            <div class="ed-field">
+              <label for="p-hero-caption">Epígrafe de la imagen (opcional)</label>
+              <input id="p-hero-caption" type="text" placeholder="Crédito o descripción breve">
+            </div>
+          </div>
+
+          <!-- EXTERNAL LINK ONLY -->
+          <div id="external-fields" style="display:none;">
+            <div class="ed-field">
+              <label for="p-external-url">URL de destino (enlace externo)</label>
+              <input id="p-external-url" type="url" placeholder="https://sedici.unlp.edu.ar/...">
+            </div>
+          </div>
+
+          <!-- FULL ARTICLE ONLY -->
+          <div id="full-fields" style="display:flex; flex-direction:column; gap:1.25rem;">
+
+            <!-- Optional Main YouTube Video -->
+            <div class="ed-field">
+              <label for="p-video-url">Video principal de YouTube (opcional — pegá cualquier link de YouTube)</label>
+              <input id="p-video-url" type="url" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/...">
+            </div>
+
+            <!-- Rich Text WYSIWYG Body -->
+            <div class="ed-field">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label>Cuerpo de la publicación (editor rico)</label>
+                <button type="button" class="ed-mini-btn" id="btn-calc-time">Calcular tiempo de lectura</button>
+              </div>
+
+              <div class="rte-shell">
+                <div class="rte-toolbar" id="rte-toolbar">
+                  <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="H2" title="Subtítulo H2">H2</button>
+                  <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="H3" title="Subtítulo H3">H3</button>
+                  <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="P" title="Párrafo normal">P</button>
+                  <span class="rte-sep"></span>
+                  <button type="button" class="rte-btn" data-cmd="bold" title="Negrita"><strong>B</strong></button>
+                  <button type="button" class="rte-btn" data-cmd="italic" title="Cursiva"><em>I</em></button>
+                  <button type="button" class="rte-btn" data-cmd="underline" title="Subrayado"><u>U</u></button>
+                  <span class="rte-sep"></span>
+                  <button type="button" class="rte-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Cita editorial">❝ Cita</button>
+                  <button type="button" class="rte-btn" data-cmd="insertUnorderedList" title="Lista con viñetas">• Lista</button>
+                  <button type="button" class="rte-btn" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+                  <button type="button" class="rte-btn" id="btn-insert-code" title="Bloque de código">&lt;/&gt;</button>
+                  <span class="rte-sep"></span>
+                  <button type="button" class="rte-btn" id="btn-insert-link" title="Insertar enlace">🔗 Link</button>
+                  <button type="button" class="rte-btn" id="btn-insert-img" title="Insertar imagen en el cuerpo">🖼 Imagen</button>
+                  <button type="button" class="rte-btn" id="btn-insert-yt" title="Incrustar video de YouTube en el cuerpo">▶ YouTube</button>
+                  <span class="rte-sep"></span>
+                  <button type="button" class="rte-btn" id="btn-toggle-html" title="Ver/editar HTML fuente">HTML</button>
+                </div>
+
+                <div class="rte-surface" id="rte-surface" contenteditable="true" data-placeholder="Escribí acá el desarrollo de la nota... Podés usar H2/H3, citas, listas, insertar imágenes desde tu PC o incrustar videos de YouTube."></div>
+                <textarea class="rte-source" id="rte-source" aria-label="Código HTML del artículo"></textarea>
+                <input type="file" id="inline-img-picker" accept="image/jpeg,image/png,image/webp" style="display:none;">
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../../assets/js/post-editor.js"></script>
+</body>
+</html>

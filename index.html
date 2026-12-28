@@ -3,27 +3,248 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rodrigo Cañas</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f1115;
-      color: #e8eaed;
-      padding: 2rem;
-    }
-    main { text-align: center; }
-    h1 { font-size: 1.5rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
-    p { font-size: 0.95rem; color: #9aa0a6; }
-  </style>
+  <title>Rodrigo Cañas — canas.com.ar</title>
+  <meta name="description" content="Rodrigo Cañas — Especialista en Infraestructura IT y Licenciado y Profesor en Diseño Multimedial (UNLP). CV interactivo, publicaciones y laboratorio.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rodrigo Cañas — canas.com.ar">
+  <meta property="og:description" content="Infraestructura IT, Diseño Multimedial, Publicaciones y Lab Interactivo.">
+  <meta property="og:url" content="https://canas.com.ar/">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('rfc-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
-<body>
+<body class="world-home">
   <main>
-    <h1>Rodrigo Cañas</h1>
-    <p>Sitio en renovación.</p>
+    <section class="tm-arena" id="tm-arena" aria-label="Navegación espacial en profundidad">
+      <canvas class="tm-dots-canvas" id="tm-dots-canvas" aria-hidden="true"></canvas>
+      <div class="tm-center-veil" aria-hidden="true"></div>
+
+      <!-- 3D Z-Axis Terminal Window Corridor -->
+      <div class="tm-corridor" id="tm-corridor">
+
+        <!-- Layer 0: Root Terminal Identity -->
+        <article class="tm-window" data-layer="0" aria-label="Inicio — Rodrigo Cañas">
+          <div class="tm-win-bar">
+            <div class="tm-win-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="tm-win-path">rfc@canas.com.ar — ~/</span>
+            <span class="tm-win-z" data-z-readout>R 1801 INICIO</span>
+          </div>
+          <div class="tm-win-body">
+            <div class="tm-root-term">
+              <p class="tm-prompt-line">$ whoami --full</p>
+              <h1 class="tm-title-huge"><span class="r-cursor">R</span>odrigo Facundo Cañas</h1>
+              <div class="tm-term-output">
+                <div>&gt; <span>Profesional IT</span> · MCSA / MCITP</div>
+                <div>&gt; <span>Diseñador Multimedial</span> · Lic. y Prof. UNLP</div>
+                <div>&gt; <span>Buenos Aires, AR</span> · <svg class="flag-ar" viewBox="0 0 27 18" role="img" aria-label="Bandera de Argentina"><rect width="27" height="18" fill="#74ACDF"/><rect y="6" width="27" height="6" fill="#FFFFFF"/><circle cx="13.5" cy="9" r="1.8" fill="#F6B40E"/></svg></div>
+              </div>
+            </div>
+
+            <div class="tm-win-foot">
+              <div class="tm-quick-jump">
+                <button type="button" class="tm-cmd-chip" data-jump="1">01 · /perfil</button>
+                <button type="button" class="tm-cmd-chip" data-jump="2">02 · /publicaciones</button>
+                <button type="button" class="tm-cmd-chip" data-jump="3">03 · /lab</button>
+              </div>
+              <span style="color:var(--ink-muted);">SCROLL / ↑↓ PARA RECORRER</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 1: Perfil / CV Interactivo -->
+        <article class="tm-window" data-layer="1" data-href="perfil/" aria-label="Dimensión 01: Perfil y CV Interactivo">
+          <div class="tm-win-bar">
+            <div class="tm-win-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="tm-win-path">rfc@canas.com.ar — ~/perfil/cv.html</span>
+            <span class="tm-win-z" data-z-readout>R 2710 PERFIL</span>
+          </div>
+          <div class="tm-win-body">
+            <div class="tm-dim-layout">
+              <div class="tm-dim-cmd">$ open --mode=interactive-cv ./trayectoria</div>
+              <div class="tm-dim-head">
+                <div>
+                  <h2 class="tm-dim-title">Perfil Digital</h2>
+                  <p style="margin:0.45rem 0 0; color:var(--ink-secondary); max-width:46ch;">
+                    Formación, experiencias e historia laboral completa. Currículum interactivo HTML. Filtrable y listo para imprimir o descargar en PDF.
+                  </p>
+                </div>
+                <div class="tm-dim-num" aria-hidden="true">01</div>
+              </div>
+              <div class="tm-dim-lines">
+                <span>· Active Directory · Azure · Exchange Server</span>
+                <span>· Web · Identidad Visual · Prototipado</span>
+              </div>
+              <div class="tm-win-foot">
+                <span style="color:var(--ink-muted);">UI: DOCUMENTO INTERACTIVO</span>
+                <a class="tm-enter-btn" href="perfil/">ENTRAR A PERFIL →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 2: Publicaciones / Editorial Zine -->
+        <article class="tm-window" data-layer="2" data-href="publicaciones/" aria-label="Dimensión 02: Publicaciones">
+          <div class="tm-win-bar">
+            <div class="tm-win-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="tm-win-path">rfc@canas.com.ar — ~/publicaciones/</span>
+            <span class="tm-win-z" data-z-readout>F 2706 PUBS</span>
+          </div>
+          <div class="tm-win-body">
+            <div class="tm-dim-layout">
+              <div class="tm-dim-cmd">$ mount --editorial ./persona-publica</div>
+              <div class="tm-dim-head">
+                <div>
+                  <h2 class="tm-dim-title tm-dim-title--serif">Publicaciones</h2>
+                  <p style="margin:0.45rem 0 0; color:var(--ink-secondary); max-width:46ch;">
+                    Espacio editorial. Repositorio de publicaciones, ensayos y piezas audiovisuales propias.
+                  </p>
+                </div>
+                <div class="tm-dim-num" aria-hidden="true">02</div>
+              </div>
+              <div class="tm-dim-lines">
+                <span>· Salud.ar · Murder Party: The Bellucci's Wedding</span>
+                <span>· El Gato Cosmonauta · Tech Blog</span>
+              </div>
+              <div class="tm-win-foot">
+                <span style="color:var(--ink-muted);">UI: ZINE ASIMÉTRICO</span>
+                <a class="tm-enter-btn" href="publicaciones/">ABRIR PUBLICACIONES →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 3: Lab / Consola Experimental -->
+        <article class="tm-window" data-layer="3" data-href="lab/" aria-label="Dimensión 03: Lab Interactivo">
+          <div class="tm-win-bar">
+            <div class="tm-win-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="tm-win-path">rfc@canas.com.ar — ~/lab/console</span>
+            <span class="tm-win-z" data-z-readout>C 2409 LAB</span>
+          </div>
+          <div class="tm-win-body">
+            <div class="tm-dim-layout">
+              <div class="tm-dim-cmd">$ ./boot_lab --slots=active</div>
+              <div class="tm-dim-head">
+                <div>
+                  <h2 class="tm-dim-title tm-dim-title--mono">LAB://Consola</h2>
+                  <p style="margin:0.45rem 0 0; color:var(--ink-secondary); max-width:46ch;">
+                    Espacio experimental de módulos interactivos y utilitarios.
+                  </p>
+                </div>
+                <div class="tm-dim-num" aria-hidden="true">03</div>
+              </div>
+              <div class="tm-dim-lines">
+                <span>· MÓDULO 01 :: ROMPEBLOQUES</span>
+                <span>· MÓDULO 02 :: TEXTO A VOZ DIGITAL</span>
+              </div>
+              <div class="tm-win-foot">
+                <span style="color:var(--ink-muted);">UI: HARDWARE / CONSOLA OS</span>
+                <a class="tm-enter-btn" href="lab/">INICIAR CONSOLA →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Native Spatial Contact Window (lives inside the exact same 3D corridor as the Time Machine cards) -->
+        <article class="tm-window tm-window--contact" id="tm-contact-window" aria-label="Formulario de contacto" aria-hidden="true">
+          <div class="tm-win-bar">
+            <div class="tm-win-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="tm-win-path">rfc@canas.com.ar — ~/contacto</span>
+            <button type="button" class="tm-win-close" id="tm-contact-close" aria-label="Cerrar contacto" title="Cerrar (Esc)">
+              <span>CERRAR</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="tm-win-body tm-contact-body">
+            <form class="tm-contact-form" id="tm-contact-form" novalidate>
+              <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+
+              <div class="tm-contact-grid">
+                <div class="tm-contact-col">
+                  <div class="tm-dim-cmd" style="margin-bottom:0.15rem;">$ send-mail --to rodrigo</div>
+
+                  <div class="tm-c-field">
+                    <label for="tm-c-name">Nombre *</label>
+                    <input id="tm-c-name" name="name" type="text" required autocomplete="name" placeholder="Tu nombre y apellido">
+                  </div>
+
+                  <div class="tm-c-row2">
+                    <div class="tm-c-field">
+                      <label for="tm-c-email">Email</label>
+                      <input id="tm-c-email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com">
+                    </div>
+                    <div class="tm-c-field">
+                      <label for="tm-c-phone">Teléfono</label>
+                      <input id="tm-c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+54 9 ...">
+                    </div>
+                  </div>
+                  <div class="tm-c-hint">Al menos Email o Teléfono obligatorio (el otro opcional).</div>
+
+                  <div class="tm-c-captcha" id="tm-c-captcha-box"></div>
+                </div>
+
+                <div class="tm-contact-col tm-contact-col--msg">
+                  <div class="tm-c-field" style="flex:1;">
+                    <label for="tm-c-message">Mensaje *</label>
+                    <textarea id="tm-c-message" name="message" required placeholder="Escribí tu consulta o mensaje..."></textarea>
+                  </div>
+
+                  <div class="form-status" id="tm-contact-status" role="alert" style="padding:0.45rem 0.7rem; font-size:0.78rem;"></div>
+
+                  <div class="tm-contact-actions">
+                    <button type="button" class="btn-ghost" id="tm-contact-cancel">Cancelar</button>
+                    <button type="submit" class="tm-enter-btn" id="tm-contact-submit" style="border:0; cursor:pointer;">ENVIAR MENSAJE →</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Time Machine Right-Edge Depth Rail -->
+      <nav class="tm-rail" id="tm-rail" aria-label="Selector de capas en profundidad">
+        <button type="button" class="tm-rail__item is-active" data-layer-btn="0">
+          <span class="tm-rail__label">00 · INICIO</span>
+          <span class="tm-rail__tick"></span>
+        </button>
+        <button type="button" class="tm-rail__item" data-layer-btn="1">
+          <span class="tm-rail__label">01 · PERFIL</span>
+          <span class="tm-rail__tick"></span>
+        </button>
+        <button type="button" class="tm-rail__item" data-layer-btn="2">
+          <span class="tm-rail__label">02 · PUBLICACIONES</span>
+          <span class="tm-rail__tick"></span>
+        </button>
+        <button type="button" class="tm-rail__item" data-layer-btn="3">
+          <span class="tm-rail__label">03 · LAB</span>
+          <span class="tm-rail__tick"></span>
+        </button>
+      </nav>
+
+      <!-- Bottom Corner Controls -->
+      <div class="tm-corner tm-corner--bl">
+        <span>CANAS.COM.AR · <span id="tm-year"></span></span>
+      </div>
+      <div class="tm-corner tm-corner--br">
+        <div class="tm-nav-arrows">
+          <button type="button" class="tm-arrow-btn" id="tm-prev" aria-label="Capa anterior">↑</button>
+          <button type="button" class="tm-arrow-btn" id="tm-next" aria-label="Capa siguiente">↓</button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script type="module" src="assets/js/home.js"></script>
 </body>
 </html>

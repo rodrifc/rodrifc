@@ -1,0 +1,350 @@
+/* ==========================================================================
+   WORLD 1 — PERFIL: Interactive HTML Curriculum Vitae (Structured Dossier)
+   ========================================================================== */
+
+body.world-perfil {
+  background: var(--bg);
+}
+
+.cv-shell {
+  width: min(100% - 2.5rem, 1180px);
+  margin: 0 auto;
+  padding: 2.75rem 0 5rem;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Sticky Left Dossier Rail */
+.cv-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cv-aside__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cv-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.cv-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.06);
+}
+
+.cv-aside__name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cv-aside__loc {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+.cv-aside__titles {
+  list-style: none;
+  margin: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.cv-aside__titles li::before {
+  content: "— ";
+  color: var(--accent);
+}
+
+.cv-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cv-toc a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding: 0.38rem 0.55rem;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cv-toc a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cv-aside__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Main Interactive CV Column */
+.cv-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 3.25rem;
+  min-width: 0;
+}
+
+.cv-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--border-strong);
+  margin-bottom: 1.5rem;
+}
+
+.cv-section-head h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Toolbar: Discipline Filters + Live Search + Expand All */
+.cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.cv-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.cv-search input {
+  width: 100%;
+  padding: 0.48rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+}
+
+.cv-search input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.cv-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Interactive Expandable Experience Items */
+.cv-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cv-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+
+.cv-item[open] {
+  border-color: var(--border-strong);
+}
+
+.cv-item__summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 1.35rem;
+  display: grid;
+  grid-template-columns: 145px 1fr auto;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.cv-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-item__period {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  padding-top: 0.15rem;
+}
+
+.cv-item__loc {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.cv-item__role {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 500;
+}
+
+.cv-item__org {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.cv-item__chevron {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  transition: transform 0.25s var(--ease-out), color 0.2s ease, border-color 0.2s ease;
+}
+
+.cv-item[open] .cv-item__chevron {
+  transform: rotate(45deg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.cv-item__body {
+  padding: 0 1.35rem 1.3rem calc(145px + 2.6rem);
+  border-top: 1px dashed var(--border);
+}
+
+.cv-item__bullets {
+  margin: 1rem 0 0.85rem;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.cv-item__bullets li::marker {
+  color: var(--accent);
+}
+
+.tag--clickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.tag--clickable:hover,
+.tag--clickable.is-selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .cv-shell {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .cv-aside {
+    position: static;
+  }
+  .cv-toc {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 680px) {
+  .cv-item__summary {
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+  }
+  .cv-item__period {
+    grid-column: 1 / -1;
+  }
+  .cv-item__body {
+    padding: 0 1.15rem 1.15rem;
+  }
+}
+
+/* Clean Print / PDF Export Stylesheet */
+@media print {
+  .site-header,
+  .site-footer,
+  .cv-toc,
+  .cv-aside__actions,
+  .cv-toolbar,
+  .cv-item__chevron {
+    display: none !important;
+  }
+  body, .cv-aside, .cv-item, .stack-card, .edu-card, .cert-badge, .sedici-item {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cccccc !important;
+    box-shadow: none !important;
+  }
+  main { padding-top: 0 !important; }
+  .cv-shell {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .cv-aside {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+  .cv-item {
+    break-inside: avoid;
+    margin-bottom: 0.65rem;
+  }
+}

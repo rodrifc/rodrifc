@@ -1,0 +1,691 @@
+/* ==========================================================================
+   WORLD 0 — HOME: 100vh Time Machine Terminal Corridor (Non-Classical UI/UX)
+   ========================================================================== */
+
+body.world-home {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body.world-home main {
+  height: 100vh;
+  padding-top: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Deep spatial perspective arena — full 100vh so moving dots travel visibly behind the translucent navbar */
+.tm-arena {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  padding-top: var(--header-h);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, var(--accent-glow), transparent 70%),
+    var(--bg);
+}
+
+/* Living 3D Space-Cruise Dot Field + Central Optical Blur Veil */
+.tm-dots-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tm-center-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: radial-gradient(
+    ellipse 42% 46% at 50% 52%,
+    var(--bg) 0%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse 48% 52% at 50% 52%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 42%,
+    rgba(0, 0, 0, 0) 78%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 48% 52% at 50% 52%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 42%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+/* Floating edge telemetry paratexts (non-classical framing) */
+.tm-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.tm-corner--bc {
+  bottom: 1.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.tm-corner--bl {
+  bottom: 1.45rem;
+  left: max(1.25rem, calc((100vw - var(--container)) / 2));
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  pointer-events: auto;
+}
+.tm-corner--br {
+  bottom: 1.35rem;
+  right: max(1.25rem, calc((100vw - var(--container)) / 2));
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.tm-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  margin-right: 0.45rem;
+  vertical-align: middle;
+}
+
+/* 3D Corridor Stack */
+.tm-corridor {
+  position: relative;
+  z-index: 10;
+  width: min(86vw, 840px);
+  height: min(60vh, 450px);
+  margin-top: 4.5rem;
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* Terminal-styled Z-Depth Window */
+.tm-window {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 1px solid var(--plane-border);
+  background: var(--bg-elevated);
+  box-shadow: var(--plane-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.82s var(--ease-out),
+    opacity 0.68s var(--ease-out),
+    filter 0.68s var(--ease-out),
+    border-color 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tm-window.is-active {
+  border-color: var(--accent);
+  box-shadow:
+    var(--plane-shadow),
+    0 0 0 1px rgba(117, 182, 210, 0.25);
+  cursor: default;
+}
+
+/* Terminal Chrome Title Bar */
+.tm-win-bar {
+  height: 38px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.tm-win-lights {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tm-win-lights span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+
+.tm-window.is-active .tm-win-lights span:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tm-win-path {
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.tm-win-z {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+/* Terminal Window Body */
+.tm-win-body {
+  flex: 1;
+  padding: 1.75rem 2.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle CRT / terminal hairline texture inside windows */
+.tm-win-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(117, 182, 210, 0.025) 4px
+  );
+  pointer-events: none;
+}
+
+/* Window 0: Root Terminal Identity (Centered Vertically & Horizontally) */
+.tm-root-term {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.tm-prompt-line {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin: 0 0 0.85rem;
+}
+
+.tm-title-huge {
+  margin: 0 0 1.45rem;
+  font-size: clamp(1.95rem, 3.8vw, 3.05rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.r-cursor {
+  position: relative;
+  display: inline-block;
+}
+
+.r-cursor::after {
+  content: "";
+  position: absolute;
+  left: 0.03em;
+  right: 0.03em;
+  bottom: -0.22em;
+  height: 0.13em;
+  background: var(--accent);
+  animation: rfc-blink 1.05s steps(1, end) infinite;
+}
+
+.tm-term-output {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.tm-term-output span {
+  color: var(--ink);
+}
+
+.flag-ar {
+  display: inline-block;
+  width: 19px;
+  height: 13px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--border-strong);
+  margin-left: 0.15rem;
+}
+
+/* Window 1, 2, 3: Distinct visual previews inside the Time Machine stack */
+.tm-dim-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 1.25rem;
+}
+
+.tm-dim-cmd {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.tm-dim-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.tm-dim-num {
+  font-family: var(--font-mono);
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 0.85;
+  color: var(--accent);
+  opacity: 0.25;
+  font-weight: 500;
+}
+
+.tm-dim-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.tm-dim-title--serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+}
+
+.tm-dim-title--mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.04em;
+}
+
+.tm-dim-lines {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tm-win-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.tm-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s var(--ease-out), filter 0.2s ease;
+}
+
+:root[data-theme="dark"] .tm-enter-btn { color: #061018; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tm-enter-btn { color: #061018; }
+}
+
+.tm-enter-btn:hover {
+  filter: brightness(1.1);
+  transform: translateX(3px);
+}
+
+.tm-quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tm-cmd-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tm-cmd-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Apple Time Machine Right-Edge Depth Rail */
+.tm-rail {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+/* Dim Time Machine rail & arrow controls when Contact floats in front */
+body.is-contact-open .tm-rail {
+  opacity: 0.24;
+}
+
+body.is-contact-open .tm-rail:hover {
+  opacity: 0.65;
+}
+
+body.is-contact-open .tm-rail__item.is-active {
+  color: var(--ink-muted);
+}
+
+body.is-contact-open .tm-rail__item.is-active .tm-rail__tick {
+  width: 16px;
+  background: var(--border-strong);
+}
+
+body.is-contact-open .tm-nav-arrows {
+  opacity: 0.22;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.tm-rail__item {
+  background: transparent;
+  border: 0;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease;
+}
+
+.tm-rail__tick {
+  width: 16px;
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 2px;
+  transition: width 0.3s var(--ease-out), background-color 0.25s ease;
+}
+
+.tm-rail__item:hover,
+.tm-rail__item.is-active {
+  color: var(--accent);
+}
+
+.tm-rail__item.is-active .tm-rail__tick {
+  width: 34px;
+  background: var(--accent);
+}
+
+.tm-nav-arrows {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.tm-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tm-arrow-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Native Spatial Contact Window inside Time Machine Corridor (spacious foreground plate) */
+.tm-window--contact {
+  inset: -44px -48px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 65px, 240px) scale(1.06);
+  filter: blur(4px);
+  z-index: 35;
+  cursor: default;
+}
+
+.tm-window--contact.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: none;
+}
+
+.tm-win-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.tm-win-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tm-contact-body {
+  padding: 1.75rem 2.15rem;
+  overflow-y: auto;
+}
+
+.tm-contact-form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tm-contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.85rem;
+  height: 100%;
+}
+
+.tm-contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tm-contact-col--msg {
+  justify-content: space-between;
+}
+
+.tm-c-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.tm-c-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.tm-c-field label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.tm-c-field input,
+.tm-c-field textarea {
+  width: 100%;
+  padding: 0.52rem 0.72rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.85rem;
+  transition: border-color 0.2s ease;
+}
+
+.tm-c-field input:focus,
+.tm-c-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.tm-c-field textarea {
+  flex: 1;
+  min-height: 148px;
+  resize: none;
+  line-height: 1.5;
+}
+
+.tm-c-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  margin-top: -0.2rem;
+}
+
+.tm-c-captcha {
+  margin-top: auto;
+  padding: 0.65rem 0.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tm-contact-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+/* Responsive mobile */
+@media (max-width: 780px) {
+  .tm-window--contact {
+    inset: -16px -6px;
+  }
+  .tm-contact-body {
+    padding: 1.15rem;
+  }
+  .tm-contact-grid,
+  .tm-c-row2 {
+    grid-template-columns: 1fr;
+  }
+  .tm-c-field textarea {
+    min-height: 92px;
+  }
+  .tm-corridor {
+    width: calc(100vw - 2rem);
+    height: min(68vh, 470px);
+  }
+  .tm-win-body {
+    padding: 1.25rem;
+  }
+  .tm-rail {
+    right: 0.65rem;
+    top: auto;
+    bottom: 4.1rem;
+    transform: none;
+    flex-direction: row;
+    left: 1rem;
+    justify-content: center;
+  }
+  .tm-rail__label {
+    display: none;
+  }
+  .tm-corner--bc {
+    bottom: 2.8rem;
+    font-size: 0.64rem;
+  }
+  .tm-corner--bl {
+    left: 1rem;
+    bottom: 0.85rem;
+    font-size: 0.64rem;
+  }
+  .tm-corner--br {
+    right: 1rem;
+    bottom: 0.85rem;
+  }
+}

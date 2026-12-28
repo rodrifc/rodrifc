@@ -1,0 +1,405 @@
+{
+  "headline": {
+    "name": "Rodrigo Cañas",
+    "titles": [
+      "Profesional IT",
+      "Lic. y Prof. en Diseño Multimedial",
+      "MCSA · MCTS · MCITP · MCP"
+    ],
+    "location": "Buenos Aires, AR"
+  },
+  "experience": [
+    {
+      "period": "2023 — Presente",
+      "role": "Perito IV · Secretaría de Tecnología Informática",
+      "org": "Poder Judicial de la Provincia de Buenos Aires (SCBA)",
+      "location": "La Plata",
+      "category": "it",
+      "summary": "Tareas de diseño, configuración y mantenimiento de servicios corporativos para el área de AIBD (Infraestructura y Bases de Datos). Administración de entornos Azure y Exchange Online.",
+      "details": [
+        "Tareas de diseño, configuración y mantenimiento de servicios corporativos para el área de AIBD (Infraestructura y Bases de Datos). Administración de entornos Azure y Exchange Online."
+      ],
+      "tags": [
+        "Exchange",
+        "Azure",
+        "Active Directory",
+        "Infraestructura"
+      ]
+    },
+    {
+      "period": "2024 — Presente",
+      "role": "Ayudante de Primera · Didáctica y Prácticas de la Enseñanza B",
+      "org": "Facultad de Artes, Universidad Nacional de La Plata (UNLP)",
+      "location": "La Plata",
+      "category": "teaching",
+      "summary": "Acompañamiento en residencias docentes, seguimiento de trabajos y planificación didáctica. Desarrollo y mantenimiento de recursos digitales.",
+      "details": [
+        "Acompañamiento en residencias docentes, seguimiento de trabajos y planificación didáctica. Desarrollo y mantenimiento de recursos digitales."
+      ],
+      "tags": [
+        "Docencia",
+        "UNLP",
+        "Didáctica",
+        "Facultad de Artes",
+        "Profesorado en Diseño Multimedial"
+      ]
+    },
+    {
+      "period": "2023 — Presente",
+      "role": "Docente · TICs",
+      "org": "Instituto Superior I210 (PBA)",
+      "location": "Provincia de Buenos Aires",
+      "category": "teaching",
+      "summary": "Dictado de la asignatura Tecnologías de la Información y la Comunicación en nivel superior.",
+      "details": [
+        "Planificación de contenidos, elaboración de guías didácticas y diseño de instancias de evaluación en TICs."
+      ],
+      "tags": [
+        "Docencia Superior",
+        "TICs",
+        "Educación",
+        "PBA"
+      ]
+    },
+    {
+      "period": "2007 — 2023",
+      "role": "Especialista en Infraestructura IT",
+      "org": "Insetec Informática S.R.L.",
+      "location": "La Plata",
+      "category": "it",
+      "summary": "Diseño, administración e implementación de redes basadas en Microsoft Active Directory, VMware vCenter/ESXi, Microsoft Hyper-V y Proxmox. Especialización en sistemas de mensajería Microsoft Exchange, IIS, SQL, ADS, CS y RDS. Administración de servidores de alta redundancia (HPE, Dell, Lenovo) y equipamiento de red (HPE, 3COM, Cisco, pfSense, Fortinet). Soporte y diseño de servicios en sistemas Linux y macOS, certificados, licenciamiento y registros públicos de dominio. Diseño y gestión de plataformas web (WordPress, Joomla, Drupal, HTML/CSS), soluciones móviles y servicios cloud. Coordinación de equipos interdisciplinarios, diagramación de capacitaciones a personal IT y dictado de clases.",
+      "details": [
+        "Diseño, administración e implementación de redes basadas en Microsoft Active Directory, VMware vCenter/ESXi, Microsoft Hyper-V y Proxmox. Especialización en sistemas de mensajería Microsoft Exchange, IIS, SQL, ADS, CS y RDS. Administración de servidores de alta redundancia (HPE, Dell, Lenovo) y equipamiento de red (HPE, 3COM, Cisco, pfSense, Fortinet). Soporte y diseño de servicios en sistemas Linux y macOS, certificados, licenciamiento y registros públicos de dominio. Diseño y gestión de plataformas web (WordPress, Joomla, Drupal, HTML/CSS), soluciones móviles y servicios cloud. Coordinación de equipos interdisciplinarios, diagramación de capacitaciones a personal IT y dictado de clases."
+      ],
+      "tags": [
+        "VMware ESXi",
+        "Hyper-V",
+        "Proxmox",
+        "Active Directory",
+        "Windows Server",
+        "MS Exchange",
+        "IIS",
+        "SQL",
+        "RDS",
+        "pfSense",
+        "Fortinet",
+        "Cisco"
+      ]
+    },
+    {
+      "period": "2012 — 2023",
+      "role": "Gerente Técnico en Sistemas",
+      "org": "Recursos Posibles",
+      "location": "Buenos Aires",
+      "category": "it",
+      "summary": "Relevamiento de infraestructura original, plan de renovación de equipamiento y migración de plataformas obsoletas. Migración de almacenamiento local a servicios cloud centralizados con políticas de recuperación ante desastres y backups con rollback. Implementación de solución centralizada de antivirus corporativo y políticas de seguridad para transferencia de datos sensibles. Dirección y coordinación de equipos de programación para actualizar bases de datos y migrar plataformas web internas a HTML5. Migración de comunicación empresarial (BlackBerry / Windows Phone) a Android e iOS y despliegue de soluciones de teletrabajo.",
+      "details": [
+        "Relevamiento de infraestructura original, plan de renovación de equipamiento y migración de plataformas obsoletas. Migración de almacenamiento local a servicios cloud centralizados con políticas de recuperación ante desastres y backups con rollback. Implementación de solución centralizada de antivirus corporativo y políticas de seguridad para transferencia de datos sensibles. Dirección y coordinación de equipos de programación para actualizar bases de datos y migrar plataformas web internas a HTML5. Migración de comunicación empresarial (BlackBerry / Windows Phone) a Android e iOS y despliegue de soluciones de teletrabajo."
+      ],
+      "tags": [
+        "Microsoft 365",
+        "Azure",
+        "Google Cloud",
+        "Acronis",
+        "Symantec",
+        "WordPress",
+        "Windows Server",
+        "iOS / Android"
+      ]
+    },
+    {
+      "period": "2022",
+      "role": "Consultor y Programador de Automatización",
+      "org": "Hermida Vida S.R.L.",
+      "location": "La Plata",
+      "category": "it",
+      "summary": "Configuración del entorno de programación para API de Facebook, verificación de empresa y habilitación de servicios extendidos de WhatsApp. Diseño de flujos conversacionales automatizados e integración con mensajería interna para recepción de extractos. Confección de manuales y video tutoriales de capacitación y configuración de acceso remoto.",
+      "details": [
+        "Configuración del entorno de programación para API de Facebook, verificación de empresa y habilitación de servicios extendidos de WhatsApp. Diseño de flujos conversacionales automatizados e integración con mensajería interna para recepción de extractos. Confección de manuales y video tutoriales de capacitación y configuración de acceso remoto."
+      ],
+      "tags": [
+        "WhatsApp API",
+        "Facebook SDK",
+        "SendPulse",
+        "Telegram"
+      ]
+    },
+    {
+      "period": "2020 — 2022",
+      "role": "Diseñador Web",
+      "org": "One Telefonía · Agente Oficial Movistar",
+      "location": "La Plata",
+      "category": "design",
+      "summary": "Armado de módulos intercambiables para rotación rápida de servicios comerciales destacados. Programación de formulario de solicitud de conectividad con selectores de velocidad para optimizar la captación comercial. Coordinación con especialistas SEO para optimización técnica del código HTML en Google.",
+      "details": [
+        "Armado de módulos intercambiables para rotación rápida de servicios comerciales destacados. Programación de formulario de solicitud de conectividad con selectores de velocidad para optimizar la captación comercial. Coordinación con especialistas SEO para optimización técnica del código HTML en Google."
+      ],
+      "tags": [
+        "HTML5 / CSS3",
+        "Bootstrap",
+        "SEO",
+        "IIS",
+        "Apache"
+      ]
+    },
+    {
+      "period": "2020",
+      "role": "Diseñador de Marca",
+      "org": "REJUCCBA · Red de Juzgados Civiles y Comerciales PBA",
+      "location": "Provincia de Buenos Aires",
+      "category": "design",
+      "summary": "Diseño de imagen y marca institucional para la Red de Juzgados Civiles y Comerciales de la Provincia de Buenos Aires. Confección de manual de estilos, plantillas y recursos visuales para el equipo de comunicación. Implementación de almacenamiento web, gestión de correo electrónico y manuales de uso para el personal.",
+      "details": [
+        "Diseño de imagen y marca institucional para la Red de Juzgados Civiles y Comerciales de la Provincia de Buenos Aires. Confección de manual de estilos, plantillas y recursos visuales para el equipo de comunicación. Implementación de almacenamiento web, gestión de correo electrónico y manuales de uso para el personal."
+      ],
+      "tags": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "WordPress",
+        "cPanel",
+        "Apache",
+        "Exim"
+      ]
+    },
+    {
+      "period": "2020",
+      "role": "Diseñador de Marca",
+      "org": "Alvarus Victus",
+      "location": "La Plata",
+      "category": "design",
+      "summary": "Diseño de marca, manual de estilos y recursos visuales para comunicación comercial. Edición de video publicitario institucional para promoción.",
+      "details": [
+        "Diseño de marca, manual de estilos y recursos visuales para comunicación comercial. Edición de video publicitario institucional para promoción."
+      ],
+      "tags": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Premiere Pro"
+      ]
+    },
+    {
+      "period": "2019 — 2022",
+      "role": "Consultor Técnico y Diseñador Web",
+      "org": "Estudio Peña Pereira de Azevedo & Asociados",
+      "location": "Buenos Aires",
+      "category": "design",
+      "summary": "Recuperación de correo electrónico y almacenamiento tras colapso de infraestructura previa; migración a plataforma centralizada con backups autónomos. Migración del sitio histórico en Flash a HTML5 institucional con soporte multi-idioma. Armado de módulo online para tramitación de solicitudes vinculadas a juicios de sucesión. Solución de cloud-printing, sincronización de datos, capacitación al personal y coordinación con especialistas SEO.",
+      "details": [
+        "Recuperación de correo electrónico y almacenamiento tras colapso de infraestructura previa; migración a plataforma centralizada con backups autónomos. Migración del sitio histórico en Flash a HTML5 institucional con soporte multi-idioma. Armado de módulo online para tramitación de solicitudes vinculadas a juicios de sucesión. Solución de cloud-printing, sincronización de datos, capacitación al personal y coordinación con especialistas SEO."
+      ],
+      "tags": [
+        "HTML5 / CSS3",
+        "WordPress",
+        "cPanel",
+        "Windows Server",
+        "pfSense",
+        "Apache",
+        "Exim"
+      ]
+    },
+    {
+      "period": "2018 — 2023",
+      "role": "Consultor Técnico Especialista",
+      "org": "Obrabierta · CoInmobiliaria S.R.L.",
+      "location": "La Plata",
+      "category": "it",
+      "summary": "Diseño e implementación de repositorios WordPress, entornos de correo corporativo y almacenamiento cloud. Diagnóstico de incidencias con aplicativos de arquitectura (AutoCAD, SketchUp), soporte a usuarios en macOS/Windows y consultoría en seguridad de datos.",
+      "details": [
+        "Diseño e implementación de repositorios WordPress, entornos de correo corporativo y almacenamiento cloud. Diagnóstico de incidencias con aplicativos de arquitectura (AutoCAD, SketchUp), soporte a usuarios en macOS/Windows y consultoría en seguridad de datos."
+      ],
+      "tags": [
+        "Microsoft 365",
+        "Google Cloud",
+        "macOS",
+        "Apple iCloud",
+        "WordPress",
+        "Apache",
+        "Exim",
+        "AutoCAD"
+      ]
+    },
+    {
+      "period": "2015 — 2016",
+      "role": "Columnista en Tecnología",
+      "org": "SoyTecno.com · Incontenidos S.R.L.",
+      "location": "Argentina",
+      "category": "design",
+      "summary": "Investigación y desarrollo de artículos web en tecnología, edición de fotografía y video. Publicación de notas de opinión y producción de tutoriales en texto y video para público general y procedimientos internos.",
+      "details": [
+        "Investigación y desarrollo de artículos web en tecnología, edición de fotografía y video. Publicación de notas de opinión y producción de tutoriales en texto y video para público general y procedimientos internos."
+      ],
+      "tags": [
+        "WordPress",
+        "Adobe Photoshop",
+        "Premiere Pro",
+        "Redacción Tech"
+      ]
+    },
+    {
+      "period": "2008 — 2018",
+      "role": "Gerente Técnico en Sistemas",
+      "org": "La Plata Antigüedades",
+      "location": "La Plata",
+      "category": "it",
+      "summary": "Montado de infraestructura Google Workspace, migración desde cuentas personales y unificación de agenda de contactos global.",
+      "details": [
+        "Montado de infraestructura Google Workspace, migración desde cuentas personales y unificación de agenda de contactos global.",
+        "Políticas de acceso y grupos, coordinación técnica con marketing y desarrollo de sitio web institucional."
+      ],
+      "tags": [
+        "Google Workspace",
+        "Google Cloud",
+        "HTML5 / CSS3"
+      ]
+    },
+    {
+      "period": "2005 — 2007",
+      "role": "Administrativo / Sistemas",
+      "org": "Cohen & Rúa",
+      "location": "La Plata",
+      "category": "it",
+      "summary": "Gestión y seguimiento de expedientes, desarrollo de sistema de inventariado en Microsoft Access y Excel. Control de digitalización e implementación de flujo de reconocimiento óptico de caracteres (OCR) automático.",
+      "details": [
+        "Gestión y seguimiento de expedientes, desarrollo de sistema de inventariado en Microsoft Access y Excel. Control de digitalización e implementación de flujo de reconocimiento óptico de caracteres (OCR) automático."
+      ],
+      "tags": [
+        "Microsoft Access",
+        "Microsoft Excel",
+        "OCR"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2018 — 2022",
+      "title": "Licenciado en Diseño Multimedial",
+      "institution": "Facultad de Artes, Universidad Nacional de La Plata (UNLP)",
+      "detail": "Promedio 9.44 · Egresado Distinguido UNLP"
+    },
+    {
+      "period": "2018 — 2022",
+      "title": "Profesor en Diseño Multimedial",
+      "institution": "Facultad de Artes, Universidad Nacional de La Plata (UNLP)",
+      "detail": "Promedio 9.35 · Egresado Distinguido UNLP"
+    },
+    {
+      "period": "2022",
+      "title": "Distinción «Joaquín V. González»",
+      "institution": "Concejo Deliberante, Municipalidad de La Plata (Ord. N° 8713)",
+      "detail": "Reconocimiento al mérito académico universitario"
+    },
+    {
+      "period": "2023",
+      "title": "Programa de Formación en Arte, Curaduría y Teorías Contemporáneas",
+      "institution": "Secretaría de Arte y Cultura · Centro de Arte UNLP",
+      "detail": "30 horas · Asistente"
+    },
+    {
+      "period": "2023",
+      "title": "Formas Breves del Arte — Clase El Tiempo",
+      "institution": "IPEAL · Investigación en Producción y Enseñanza del Arte Argentino y Latinoamericano",
+      "detail": "Asistente"
+    },
+    {
+      "period": "2022",
+      "title": "Jornadas Estudiantiles de Investigación en Disciplinas Artísticas y Proyectuales (JEIDAP)",
+      "institution": "Facultad de Artes, UNLP",
+      "detail": "Expositor"
+    }
+  ],
+  "certifications": [
+    {
+      "code": "MCSA",
+      "name": "Microsoft Certified System Administrator",
+      "year": "2005—2007"
+    },
+    {
+      "code": "MCITP",
+      "name": "Microsoft Certified IT Professional",
+      "year": "2007"
+    },
+    {
+      "code": "MCTS",
+      "name": "Microsoft Certified Technology Specialist",
+      "year": "2006—2008"
+    },
+    {
+      "code": "MCP",
+      "name": "Microsoft Certified Professional",
+      "year": "2005—2006"
+    }
+  ],
+  "stack": [
+    {
+      "group": "Infraestructura & Virtualización",
+      "items": [
+        "Windows Server",
+        "Active Directory",
+        "VMware ESXi",
+        "Hyper-V",
+        "Proxmox",
+        "Linux / macOS",
+        "HPE / Dell / Cisco"
+      ]
+    },
+    {
+      "group": "Mensajería, Cloud & Seguridad",
+      "items": [
+        "MS Exchange",
+        "SMTP / RBAC",
+        "Microsoft 365",
+        "Azure",
+        "Google Workspace",
+        "pfSense",
+        "Fortinet",
+        "Acronis",
+        "Stalwart"
+      ]
+    },
+    {
+      "group": "Diseño, Identidad & Multimedia",
+      "items": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Premiere Pro",
+        "Figma",
+        "Affinity"
+      ]
+    },
+    {
+      "group": "Web, Código & Automatización",
+      "items": [
+        "HTML5 / CSS3",
+        "PowerShell",
+        "WordPress",
+        "SEO",
+        "WhatsApp API",
+        "Facebook SDK",
+        "OCR"
+      ]
+    }
+  ],
+  "sedici": [
+    {
+      "year": "2022",
+      "type": "Tesis de Grado",
+      "title": "Salud.ar",
+      "meta": "Licenciatura en Diseño Multimedial · FdA UNLP",
+      "url": "https://sedici.unlp.edu.ar/handle/10915/147310"
+    },
+    {
+      "year": "2022",
+      "type": "Ponencia · JEIDAP",
+      "title": "Obra interactiva: tecnología y participación como constructores de sentido",
+      "meta": "ISBN 978-950-34-2174-1 · Facultad de Artes UNLP",
+      "url": "http://sedici.unlp.edu.ar/handle/10915/149264"
+    },
+    {
+      "year": "2022",
+      "type": "Ponencia · JEIDAP",
+      "title": "Juanito lee con Paulo, Educación para la Libertad",
+      "meta": "ISBN 978-950-34-2174-1 · Facultad de Artes UNLP",
+      "url": "http://sedici.unlp.edu.ar/handle/10915/149249"
+    }
+  ]
+}
