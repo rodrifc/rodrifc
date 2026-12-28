@@ -1,20 +1,5 @@
 [
   {
-    "id": "trailer-la-ultima-noche-de-la-fortuna-bellucci",
-    "status": "published",
-    "format": "video",
-    "formatLabel": "Video",
-    "date": "2024-10",
-    "readingTime": "3 min",
-    "title": "Trailer \"La última noche de la fortuna Bellucci\"",
-    "excerpt": "Edición de video temático para la Murder Party \"La última noche de la fortuna Bellucci\" celebrada en Octubre de 2024.",
-    "tags": [],
-    "heroImage": "assets/img/posts/trailer-la-ultima-noche-de-la-fortuna-bellucci-hero-my78595x.jpg",
-    "heroCaption": "",
-    "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/eVnUc4Rbba4",
-    "contentHtml": "Edición de video temático para la Murder Party \"La última noche de la fortuna Bellucci\" celebrada en Octubre de 2024.<p></p><div><br></div><div><div class=\"video-frame\"><iframe src=\"https://www.youtube-nocookie.com/embed/eVnUc4Rbba4\" title=\"Video de YouTube\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen=\"\"></iframe></div><p><br></p></div>"
-  },
-  {
     "id": "2026-cumple-augusto",
     "status": "published",
     "format": "design",
@@ -68,6 +53,21 @@
     "contentHtml": "<p>Recorrido visual completo de las pantallas del sitio diseñado para la Murder Mystery Party «Hasta que tu muerte nos separe» (2025).</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Seccion 1</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p02-s01.jpg\" alt=\"Seccion 1\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p02-s02.jpg\" alt=\"Seccion 1\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>03 · Seccion 2</span><span>page2.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s01.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s02.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s03.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s04.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
   },
   {
+    "id": "trailer-la-ultima-noche-de-la-fortuna-bellucci",
+    "status": "published",
+    "format": "video",
+    "formatLabel": "Video",
+    "date": "2024-10",
+    "readingTime": "3 min",
+    "title": "Trailer \"La última noche de la fortuna Bellucci\"",
+    "excerpt": "Edición de video temático para la Murder Party \"La última noche de la fortuna Bellucci\" celebrada en Octubre de 2024.",
+    "tags": [],
+    "heroImage": "assets/img/posts/trailer-la-ultima-noche-de-la-fortuna-bellucci-hero-my78595x.jpg",
+    "heroCaption": "",
+    "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/eVnUc4Rbba4",
+    "contentHtml": "Edición de video temático para la Murder Party \"La última noche de la fortuna Bellucci\" celebrada en Octubre de 2024.<p></p><div><br></div><div><div class=\"video-frame\"><iframe src=\"https://www.youtube-nocookie.com/embed/eVnUc4Rbba4\" title=\"Video de YouTube\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen=\"\"></iframe></div><p><br></p></div>"
+  },
+  {
     "id": "mistery-party-fortuna-bellucci",
     "status": "published",
     "format": "design",
@@ -101,5 +101,22 @@
     "heroImage": "assets/img/posts/mistery-party-reactions-hero-my781jir.jpg",
     "contentHtml": "<h2>El Desenlace</h2><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/bellucci-desenlace.mp4\"></video></div><h2>Público en el desenlace</h2><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/bellucci-publico-desenlace.mp4\"></video></div>",
     "heroCaption": ""
+  },
+  {
+    "id": "2023-the-gasparis-aventuras-no-rio",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2023-02",
+    "readingTime": "Póster",
+    "title": "Póster THE GASPARIS — Aventuras no RIO",
+    "excerpt": "Diseño de póster y fotomontaje gráfico.",
+    "tags": [
+      "Diseño Gráfico",
+      "Póster",
+      "Fotomontaje"
+    ],
+    "heroImage": "assets/img/posts/2023-the-gasparis-rio.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2023-the-gasparis-rio.jpg\" alt=\"THE GASPARIS Aventuras no RIO\"></figure>"
   }
 ]
