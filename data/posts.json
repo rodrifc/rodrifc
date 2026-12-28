@@ -186,5 +186,22 @@
     ],
     "heroImage": "assets/img/posts/obra-interactiva-sedici-hero-my4ib7zk.jpg",
     "externalUrl": "http://sedici.unlp.edu.ar/handle/10915/149264"
+  },
+  {
+    "id": "juanito-paulo-sedici",
+    "status": "published",
+    "format": "academic",
+    "formatLabel": "Académico",
+    "date": "2022-05",
+    "readingTime": "ISBN 978-950-34-2174-1",
+    "title": "Juanito lee con Paulo, Educación para la Libertad",
+    "excerpt": "Publicación en actas de JEIDAP (Facultad de Artes, UNLP) vinculando prácticas artísticas, pedagogía crítica y diseño multimedial.",
+    "tags": [
+      "Educación",
+      "Pedagogía",
+      "JEIDAP"
+    ],
+    "heroImage": "assets/img/posts/juanito-paulo-sedici-hero-my4i6nif.jpg",
+    "externalUrl": "http://sedici.unlp.edu.ar/handle/10915/149249"
   }
 ]
