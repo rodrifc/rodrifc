@@ -34,5 +34,22 @@
     "contentHtml": "<p>Edición audiovisual mostrando el detrás de escena de la organización de las fiestas Murder de Pau y Lucia.</p><div class=\"local-video-frame\"><video controls=\"\" playsinline=\"\" preload=\"metadata\" src=\"../assets/video/mistery-party-detras-escena.mp4\"></video></div>",
     "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/s4pYDYsF39g",
     "heroCaption": ""
+  },
+  {
+    "id": "website-hasta-que-tu-muerte-nos-separe",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Web",
+    "date": "2025-10",
+    "readingTime": "Diseño Web",
+    "title": "Website \"Hasta que tu muerte nos separe\"",
+    "excerpt": "Diseño web para la Murder Mystery Party  \"Hasta que tu muerte nos separe\" (octubre 2025).",
+    "tags": [
+      "Diseño Web",
+      "Murder Mystery Party",
+      "UI"
+    ],
+    "heroImage": "assets/img/posts/webs/mp-hasta-que-tu-muerte/cover.jpg",
+    "contentHtml": "<p>Recorrido visual completo de las pantallas del sitio diseñado para la Murder Mystery Party «Hasta que tu muerte nos separe» (2025).</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Seccion 1</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p02-s01.jpg\" alt=\"Seccion 1\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p02-s02.jpg\" alt=\"Seccion 1\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>03 · Seccion 2</span><span>page2.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s01.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s02.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s03.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s04.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
   }
 ]
