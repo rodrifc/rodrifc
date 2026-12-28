@@ -203,5 +203,22 @@
     ],
     "heroImage": "assets/img/posts/juanito-paulo-sedici-hero-my4i6nif.jpg",
     "externalUrl": "http://sedici.unlp.edu.ar/handle/10915/149249"
+  },
+  {
+    "id": "web-estudio-ppa",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Web",
+    "date": "2022-04",
+    "readingTime": "Diseño Web",
+    "title": "Web Estudio Peña Pereira de Azevedo & Asociados",
+    "excerpt": "Diseño y migración a HTML5 del sitio institucional trilingüe para Estudio PPA.",
+    "tags": [
+      "Diseño Web",
+      "HTML5",
+      "Estudio PPA"
+    ],
+    "heroImage": "assets/img/posts/webs/web-estudioppa/cover.jpg",
+    "contentHtml": "<p>Captura íntegra de la portada de acceso (index.html) y la página principal (page1.html) diseñadas para Estudio Peña Pereira de Azevedo &amp; Asociados.</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Portada</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p01-s01.jpg\" alt=\"Portada\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Principal</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p02-s01.jpg\" alt=\"Principal\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p02-s02.jpg\" alt=\"Principal\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/web-estudioppa/p02-s03.jpg\" alt=\"Principal\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
   }
 ]
