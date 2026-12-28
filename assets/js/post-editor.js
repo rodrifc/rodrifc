@@ -4,6 +4,7 @@
 
 import { initShell } from './shell.js';
 import { wireAuthGate, lockAdminSession, encryptJsonVault, decryptJsonVault } from './auth.js';
+import { commitFilesToGitHub, fetchRepoJsonLatest, dataUrlToBase64, clearSyncConfigCache } from './github-sync.js';
 
 const FORMAT_LABELS = {
   design: 'Diseño',
@@ -141,22 +142,15 @@ function resizeImageToDataUrl(file, maxWidth = 1600, quality = 0.86) {
   });
 }
 
-async function uploadImageToLocal(file, prefix, maxWidth = 1600) {
+async function uploadImageToRepo(file, prefix, maxWidth = 1600) {
   const dataUrl = await resizeImageToDataUrl(file, maxWidth, 0.86);
   const safeName = `${slugify(prefix)}-${Date.now().toString(36)}.jpg`;
-  try {
-    const res = await fetch('/api/upload-post-image', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ filename: safeName, dataUrl })
-    });
-    if (!res.ok) throw new Error('upload-failed');
-    const data = await res.json();
-    return data.path; // e.g. assets/img/posts/...
-  } catch {
-    // Fallback to inline dataUrl if opened without local dev server
-    return dataUrl;
-  }
+  const repoPath = `assets/img/posts/${safeName}`;
+  await commitFilesToGitHub(
+    [{ path: repoPath, base64: dataUrlToBase64(dataUrl) }],
+    `Publicaciones: subir imagen ${safeName}`
+  );
+  return { path: repoPath, previewUrl: dataUrl };
 }
 
 function renderSidebar() {
@@ -410,16 +404,20 @@ function wireRichEditor() {
   imgPicker.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setStatus('Optimizando e insertando imagen...');
-    const p = posts[selectedIdx];
-    const savedPath = await uploadImageToLocal(file, p?.id || 'img', 1280);
-    const caption = prompt('Epígrafe opcional para la imagen (podés dejarlo vacío):', '') || '';
-    const displaySrc = savedPath.startsWith('data:') ? savedPath : `../${savedPath}`;
-    const figHtml = `<figure><img src="${displaySrc}" alt="${caption || 'Imagen'}">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure><p><br></p>`;
-    restoreSelection();
-    document.execCommand('insertHTML', false, figHtml);
-    syncBodyFromEditor();
-    setStatus('Imagen insertada en el cuerpo.', 'ok');
+    setStatus('Optimizando y subiendo imagen a GitHub...');
+    try {
+      const p = posts[selectedIdx];
+      const { path: savedPath } = await uploadImageToRepo(file, p?.id || 'img', 1280);
+      const caption = prompt('Epígrafe opcional para la imagen (podés dejarlo vacío):', '') || '';
+      const displaySrc = `../${savedPath}`;
+      const figHtml = `<figure><img src="${displaySrc}" alt="${caption || 'Imagen'}">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure><p><br></p>`;
+      restoreSelection();
+      document.execCommand('insertHTML', false, figHtml);
+      syncBodyFromEditor();
+      setStatus('Imagen subida a GitHub e insertada · Presioná "Guardar cambios".', 'ok');
+    } catch (err) {
+      setStatus(`Error al subir imagen: ${err.message}`, 'err');
+    }
   });
 
   document.getElementById('btn-insert-yt').addEventListener('click', () => {
@@ -461,15 +459,6 @@ function wireRichEditor() {
   });
 }
 
-function triggerDownload(filename, jsonString) {
-  const blob = new Blob([jsonString], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
 async function buildSplitPayloads() {
   const published = posts
     .filter((p) => isPublished(p))
@@ -484,62 +473,60 @@ async function buildSplitPayloads() {
   return { published, encryptedDrafts, pubCount: published.length, draftCount: drafts.length };
 }
 
-async function downloadJson() {
-  setStatus('Cifrando bóveda de borradores para descarga...');
-  try {
-    const { published, encryptedDrafts } = await buildSplitPayloads();
-    triggerDownload('posts.json', JSON.stringify(published, null, 2));
-    setTimeout(() => {
-      triggerDownload('drafts.enc.json', JSON.stringify(encryptedDrafts, null, 2));
-    }, 250);
-    setStatus('Descargados posts.json (público) y drafts.enc.json (cifrado AES-256-GCM).', 'ok');
-  } catch (err) {
-    setStatus(`Error al cifrar: ${err.message}`, 'err');
-  }
-}
+let isSaving = false;
 
 async function savePosts() {
-  setStatus('Cifrando borradores (AES-256-GCM) y guardando...');
+  if (isSaving) return;
+  isSaving = true;
+  const saveBtn = document.getElementById('btn-save');
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Guardando...';
+  }
+  setStatus('Cifrando borradores (AES-256-GCM) y publicando en GitHub...');
   try {
     const { published, encryptedDrafts, pubCount, draftCount } = await buildSplitPayloads();
-    const res = await fetch('/api/save-posts', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ published, encryptedDrafts })
-    });
-    if (!res.ok) throw new Error('local-api-unavailable');
+    const pubJson = published.length ? JSON.stringify(published, null, 2) : '[]';
+    const encJson = JSON.stringify(encryptedDrafts, null, 2);
+
+    const commit = await commitFilesToGitHub(
+      [
+        { path: 'data/posts.json', content: pubJson },
+        { path: 'data/drafts.enc.json', content: encJson }
+      ],
+      `Publicaciones: ${pubCount} públicas · ${draftCount} borradores cifrados`
+    );
+
     setStatus(
-      `Guardado: ${pubCount} públicas en posts.json · ${draftCount} borradores cifrados en drafts.enc.json.`,
+      `✓ Guardado en GitHub (${commit.shortSha}) · ${pubCount} públicas · ${draftCount} borradores · canas.com.ar se actualizará en ~20 s.`,
       'ok'
     );
   } catch (err) {
-    if (err.message === 'local-api-unavailable') {
-      setStatus('Entorno estático detectado: usá "Descargar archivos" para bajar posts.json + drafts.enc.json.', 'err');
-    } else {
-      setStatus(`Error al guardar: ${err.message}`, 'err');
+    setStatus(`Error al guardar en GitHub: ${err.message}`, 'err');
+  } finally {
+    isSaving = false;
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Guardar cambios';
     }
   }
 }
 
 async function loadAllPostsMerged() {
-  const ts = Date.now();
   let published = [];
   try {
-    const rPub = await fetch(`../../data/posts.json?t=${ts}`);
-    if (rPub.ok) published = await rPub.json();
+    const data = await fetchRepoJsonLatest('data/posts.json');
+    if (Array.isArray(data)) published = data;
   } catch { published = []; }
 
   let drafts = [];
   let order = [];
   try {
-    const rEnc = await fetch(`../../data/drafts.enc.json?t=${ts}`);
-    if (rEnc.ok) {
-      const vault = await rEnc.json();
-      if (vault && vault.ct) {
-        const plain = await decryptJsonVault(vault);
-        drafts = Array.isArray(plain.drafts) ? plain.drafts : [];
-        order = Array.isArray(plain.order) ? plain.order : [];
-      }
+    const vault = await fetchRepoJsonLatest('data/drafts.enc.json');
+    if (vault && vault.ct) {
+      const plain = await decryptJsonVault(vault);
+      drafts = Array.isArray(plain.drafts) ? plain.drafts : [];
+      order = Array.isArray(plain.order) ? plain.order : [];
     }
   } catch (err) {
     setStatus(`No se pudo descifrar drafts.enc.json: ${err.message}`, 'err');
@@ -662,14 +649,18 @@ async function openEditor() {
   document.getElementById('p-hero-file').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setStatus('Optimizando imagen héroe...');
-    const p = posts[selectedIdx];
-    const path = await uploadImageToLocal(file, `${p.id || 'hero'}-hero`, 1600);
-    p.heroImage = path;
-    document.getElementById('p-hero-url').value = path;
-    updateHeroPreview(path);
-    markDirty();
-    setStatus('Imagen héroe lista · Presioná "Guardar cambios".', 'ok');
+    setStatus('Optimizando y subiendo imagen de portada a GitHub...');
+    try {
+      const p = posts[selectedIdx];
+      const { path, previewUrl } = await uploadImageToRepo(file, `${p.id || 'hero'}-hero`, 1600);
+      p.heroImage = path;
+      document.getElementById('p-hero-url').value = path;
+      updateHeroPreview(previewUrl);
+      markDirty();
+      setStatus('Imagen de portada subida a GitHub · Presioná "Guardar cambios".', 'ok');
+    } catch (err) {
+      setStatus(`Error al subir portada: ${err.message}`, 'err');
+    }
   });
 
   document.getElementById('p-hero-url').addEventListener('input', (e) => {
@@ -760,8 +751,8 @@ async function openEditor() {
   });
 
   document.getElementById('btn-save').addEventListener('click', savePosts);
-  document.getElementById('btn-export').addEventListener('click', downloadJson);
   document.getElementById('btn-logout').addEventListener('click', () => {
+    clearSyncConfigCache();
     lockAdminSession();
     window.location.reload();
   });

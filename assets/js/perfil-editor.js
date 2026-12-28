@@ -4,6 +4,7 @@
 
 import { initShell } from './shell.js';
 import { wireAuthGate, lockAdminSession } from './auth.js';
+import { commitFilesToGitHub, fetchRepoJsonLatest, dataUrlToBase64, clearSyncConfigCache } from './github-sync.js';
 
 let cv = null;
 let pendingAvatarDataUrl = null;
@@ -304,40 +305,36 @@ function processAvatarFile(file) {
   });
 }
 
-function downloadJson() {
-  const blob = new Blob([JSON.stringify(cv, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'cv.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
+let isSaving = false;
 
 async function saveChanges() {
-  setStatus('Guardando cambios...');
+  if (isSaving) return;
+  isSaving = true;
+  const saveBtn = document.getElementById('btn-save');
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Guardando...';
+  }
+  setStatus('Guardando perfil en GitHub...');
   try {
-    const cvRes = await fetch('/api/save-cv', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(cv, null, 2)
-    });
-
-    if (!cvRes.ok) throw new Error('local-api-unavailable');
-
+    const files = [{ path: 'data/cv.json', content: JSON.stringify(cv, null, 2) }];
     if (pendingAvatarDataUrl) {
-      const avRes = await fetch('/api/save-avatar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dataUrl: pendingAvatarDataUrl })
-      });
-      if (!avRes.ok) throw new Error('avatar-save-failed');
-      pendingAvatarDataUrl = null;
-      document.getElementById('ed-avatar-note').textContent = 'Foto de perfil actualizada en disco.';
+      files.push({ path: 'assets/img/portrait-bw.jpg', base64: dataUrlToBase64(pendingAvatarDataUrl) });
     }
-
-    setStatus('Guardado correctamente en data/cv.json (local).', 'ok');
-  } catch {
-    setStatus('Entorno estático detectado: usá "Descargar cv.json" o conectaremos un Cloudflare Worker al pasar a producción.', 'err');
+    const commit = await commitFilesToGitHub(files, 'Perfil: actualizar datos desde editor web');
+    if (pendingAvatarDataUrl) {
+      pendingAvatarDataUrl = null;
+      document.getElementById('ed-avatar-note').textContent = 'Foto de perfil actualizada en GitHub.';
+    }
+    setStatus(`✓ Guardado en GitHub (${commit.shortSha}) · canas.com.ar se actualizará en ~20 s.`, 'ok');
+  } catch (err) {
+    setStatus(`Error al guardar en GitHub: ${err.message}`, 'err');
+  } finally {
+    isSaving = false;
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Guardar cambios';
+    }
   }
 }
 
@@ -345,11 +342,13 @@ async function openEditor() {
   document.getElementById('auth-gate').style.display = 'none';
   document.getElementById('editor-app').style.display = 'block';
   document.getElementById('ed-avatar-preview').src = `../../assets/img/portrait-bw.jpg?t=${Date.now()}`;
+  setStatus('Cargando última versión desde GitHub...');
 
-  cv = await fetch(`../../data/cv.json?t=${Date.now()}`).then((r) => r.json());
+  cv = await fetchRepoJsonLatest('data/cv.json');
+  if (!cv) cv = await fetch(`../../data/cv.json?t=${Date.now()}`).then((r) => r.json());
   if (!cv.headline) cv.headline = { name: 'Rodrigo Cañas', location: 'Buenos Aires, AR', titles: [] };
   renderAll();
-  setStatus('Datos cargados · Listo para editar');
+  setStatus('Conectado con GitHub · Listo para editar', 'ok');
 
   // Bind headline inputs
   document.getElementById('ed-name').addEventListener('input', (e) => {
@@ -403,8 +402,14 @@ async function openEditor() {
   });
 
   document.getElementById('btn-save').addEventListener('click', saveChanges);
-  document.getElementById('btn-export').addEventListener('click', downloadJson);
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      saveChanges();
+    }
+  });
   document.getElementById('btn-logout').addEventListener('click', () => {
+    clearSyncConfigCache();
     lockAdminSession();
     window.location.reload();
   });
