@@ -272,5 +272,22 @@
     ],
     "heroImage": "assets/img/posts/tarjeta-insetec-2021-a.jpg",
     "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2021-a.jpg\" alt=\"Tarjeta Insetec Fiestas 2021 — Versión 1\"><figcaption>Versión 01</figcaption></figure><figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2021-b.jpg\" alt=\"Tarjeta Insetec Fiestas 2021 — Versión 2\"><figcaption>Versión 02</figcaption></figure>"
+  },
+  {
+    "id": "tarjeta-fin-de-ano-insetec-2020",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2020-12",
+    "readingTime": "Pieza gráfica",
+    "title": "Tarjeta Fin de Año — Insetec 2020",
+    "excerpt": "Diseño de tarjeta institucional de fin de año 2020 para Insetec Informática.",
+    "tags": [
+      "Insetec",
+      "Diseño Gráfico",
+      "Tarjetas"
+    ],
+    "heroImage": "assets/img/posts/tarjeta-insetec-2020.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2020.jpg\" alt=\"Tarjeta Fin de Año Insetec 2020\"></figure>"
   }
 ]
