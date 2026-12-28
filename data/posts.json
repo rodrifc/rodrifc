@@ -51,5 +51,22 @@
     ],
     "heroImage": "assets/img/posts/webs/mp-hasta-que-tu-muerte/cover.jpg",
     "contentHtml": "<p>Recorrido visual completo de las pantallas del sitio diseñado para la Murder Mystery Party «Hasta que tu muerte nos separe» (2025).</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Seccion 1</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p02-s01.jpg\" alt=\"Seccion 1\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p02-s02.jpg\" alt=\"Seccion 1\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>03 · Seccion 2</span><span>page2.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s01.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s02.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s03.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-hasta-que-tu-muerte/p03-s04.jpg\" alt=\"Seccion 2\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
+  },
+  {
+    "id": "mistery-party-fortuna-bellucci",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Web",
+    "date": "2024-10",
+    "readingTime": "Diseño Web",
+    "title": "Website \"La última noche de la fortuna Bellucci\"",
+    "excerpt": "Diseño web interactivo de la Murder Mystery Party «La última noche de la fortuna Bellucci» (octubre 2024), en recorrido visual continuo.",
+    "tags": [
+      "Diseño Web",
+      "Murder Mystery Party",
+      "UI"
+    ],
+    "heroImage": "assets/img/posts/webs/mp-fortuna-bellucci/cover.jpg",
+    "contentHtml": "<p>Recorrido visual del sitio principal y la sección de personajes/pistas diseñados para «La última noche de la fortuna Bellucci» (2024).</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p01-s03.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Personajes y Pistas</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p02-s01.jpg\" alt=\"Personajes y Pistas\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p02-s02.jpg\" alt=\"Personajes y Pistas\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
   }
 ]
