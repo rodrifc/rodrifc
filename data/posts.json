@@ -169,5 +169,22 @@
     ],
     "heroImage": "assets/img/posts/salud-ar-sedici-hero-my4i3pyc.jpg",
     "externalUrl": "https://sedici.unlp.edu.ar/handle/10915/147310"
+  },
+  {
+    "id": "obra-interactiva-sedici",
+    "status": "published",
+    "format": "academic",
+    "formatLabel": "Académico",
+    "date": "2022-05",
+    "readingTime": "ISBN 978-950-34-2174-1",
+    "title": "Obra interactiva: tecnología y participación como constructores de sentido",
+    "excerpt": "Ponencia presentada en las Jornadas Estudiantiles de Investigación en Disciplinas Artísticas y Proyectuales (JEIDAP), Facultad de Artes, UNLP.",
+    "tags": [
+      "Interactividad",
+      "Arte y Tecnología",
+      "JEIDAP"
+    ],
+    "heroImage": "assets/img/posts/obra-interactiva-sedici-hero-my4ib7zk.jpg",
+    "externalUrl": "http://sedici.unlp.edu.ar/handle/10915/149264"
   }
 ]
