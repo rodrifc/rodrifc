@@ -135,5 +135,22 @@
     ],
     "heroImage": "assets/img/posts/2022-messi.jpg",
     "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2022-messi.jpg\" alt=\"Messi 2022\"></figure>"
+  },
+  {
+    "id": "tarjeta-fin-de-ano-insetec-2022",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2022-12",
+    "readingTime": "2 piezas",
+    "title": "Tarjeta Fin de Año — Insetec 2022",
+    "excerpt": "Diseño de tarjetas institucionales de fin de año para Insetec Informática (formatos A y B).",
+    "tags": [
+      "Insetec",
+      "Diseño Gráfico",
+      "Tarjetas"
+    ],
+    "heroImage": "assets/img/posts/tarjeta-insetec-2022-a.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2022-a.jpg\" alt=\"Tarjeta Fin de Año Insetec 2022 — Formato A\"><figcaption>Formato A</figcaption></figure><figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2022-b.jpg\" alt=\"Tarjeta Fin de Año Insetec 2022 — Formato B\"><figcaption>Formato B</figcaption></figure>"
   }
 ]
