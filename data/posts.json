@@ -255,5 +255,22 @@
     ],
     "heroImage": "assets/img/posts/2022-yuri.jpg",
     "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2022-yuri.jpg\" alt=\"Yuri 2022 — Composición final\"><figcaption>Composición final</figcaption></figure><h2>Timelapse del proceso</h2><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/2022-yuri-timelapse.mp4\"></video></div>"
+  },
+  {
+    "id": "tarjeta-fin-de-ano-insetec-2021",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2021-12",
+    "readingTime": "2 piezas",
+    "title": "Tarjeta Fin de Año — Insetec 2021",
+    "excerpt": "Diseño de tarjetas de fiestas 2021 para Insetec Informática.",
+    "tags": [
+      "Insetec",
+      "Diseño Gráfico",
+      "Tarjetas"
+    ],
+    "heroImage": "assets/img/posts/tarjeta-insetec-2021-a.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2021-a.jpg\" alt=\"Tarjeta Insetec Fiestas 2021 — Versión 1\"><figcaption>Versión 01</figcaption></figure><figure class=\"design-showcase\"><img src=\"../assets/img/posts/tarjeta-insetec-2021-b.jpg\" alt=\"Tarjeta Insetec Fiestas 2021 — Versión 2\"><figcaption>Versión 02</figcaption></figure>"
   }
 ]
