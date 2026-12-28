@@ -15,5 +15,24 @@
     "heroImage": "assets/img/posts/2026-cumple-augusto.jpg",
     "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2026-cumple-augusto.jpg\" alt=\"Tarjeta Cumple Augusto 2026\"></figure>",
     "heroCaption": "Remix de recursos digitales de libre distribución."
+  },
+  {
+    "id": "lo-que-pasa-cuando-una-murder-pasa",
+    "status": "published",
+    "format": "video",
+    "formatLabel": "Video",
+    "date": "2025-11",
+    "readingTime": "Video",
+    "title": "Lo que pasa cuando una Murder pasa",
+    "excerpt": "Edición audiovisual mostrando el detrás de escena de la organización de las fiestas Murder de Pau y Lucia.",
+    "tags": [
+      "Video",
+      "Edición",
+      "Murder Mystery Party"
+    ],
+    "heroImage": "assets/img/posts/lo-que-pasa-cuando-una-murder-pasa-hero-my77qfxb.jpg",
+    "contentHtml": "<p>Edición audiovisual mostrando el detrás de escena de la organización de las fiestas Murder de Pau y Lucia.</p><div class=\"local-video-frame\"><video controls=\"\" playsinline=\"\" preload=\"metadata\" src=\"../assets/video/mistery-party-detras-escena.mp4\"></video></div>",
+    "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/s4pYDYsF39g",
+    "heroCaption": ""
   }
 ]
