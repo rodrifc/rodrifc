@@ -358,5 +358,20 @@
     "heroImage": "assets/img/posts/web-insetec-video-promo-hero-my79j5he.jpg",
     "contentHtml": "<p>Video promocional conceptual diseñado y editado para el lanzamiento web de Insetec Informática.</p><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/insetec-web-promo.mp4\"></video></div>",
     "heroCaption": ""
+  },
+  {
+    "id": "video-insetec-15-anos",
+    "status": "published",
+    "format": "article",
+    "formatLabel": "Artículo",
+    "date": "2015-08",
+    "readingTime": "3 min",
+    "title": "Video \"Insetec 15 años\"",
+    "excerpt": "Video promocional del rebranding de Insetec Informática.",
+    "tags": [],
+    "heroImage": "assets/img/posts/video-insetec-15-anos-hero-my79lylq.jpg",
+    "heroCaption": "",
+    "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/9wpHhTfnyIY",
+    "contentHtml": "<p></p>"
   }
 ]
