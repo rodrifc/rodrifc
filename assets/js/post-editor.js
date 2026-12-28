@@ -24,6 +24,25 @@ function isPublished(post) {
   return post && post.status !== 'draft';
 }
 
+function parseDateScore(dateStr) {
+  const s = String(dateStr || '').trim();
+  const m = s.match(/^(\d{4})(?:[-/.](\d{1,2}))?(?:[-/.](\d{1,2}))?/);
+  if (!m) return 0;
+  const year = Number(m[1]);
+  const month = m[2] ? Math.min(12, Math.max(1, Number(m[2]))) : 0;
+  const day = m[3] ? Math.min(31, Math.max(1, Number(m[3]))) : 0;
+  return year * 10000 + month * 100 + day;
+}
+
+function sortPostsByDateKeepingSelection() {
+  const current = posts[selectedIdx];
+  posts.sort((a, b) => parseDateScore(b.date) - parseDateScore(a.date));
+  if (current) {
+    const newIdx = posts.indexOf(current);
+    if (newIdx !== -1) selectedIdx = newIdx;
+  }
+}
+
 function getVisibleIndices() {
   const list = [];
   posts.forEach((p, idx) => {
@@ -460,6 +479,7 @@ function wireRichEditor() {
 }
 
 async function buildSplitPayloads() {
+  sortPostsByDateKeepingSelection();
   const published = posts
     .filter((p) => isPublished(p))
     .map((p) => ({ ...p, status: 'published' }));
@@ -501,6 +521,7 @@ async function savePosts() {
       `✓ Guardado en GitHub (${commit.shortSha}) · ${pubCount} públicas · ${draftCount} borradores · canas.com.ar se actualizará en ~20 s.`,
       'ok'
     );
+    renderSidebar();
   } catch (err) {
     setStatus(`Error al guardar en GitHub: ${err.message}`, 'err');
   } finally {
@@ -617,6 +638,11 @@ async function openEditor() {
   document.getElementById('p-date').addEventListener('input', (e) => {
     posts[selectedIdx].date = e.target.value;
     markDirty();
+    renderSidebar();
+  });
+
+  document.getElementById('p-date').addEventListener('change', () => {
+    sortPostsByDateKeepingSelection();
     renderSidebar();
   });
 

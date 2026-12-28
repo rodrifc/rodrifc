@@ -39,6 +39,16 @@ function getPostYear(post) {
   return m ? m[1] : '';
 }
 
+function parseDateScore(dateStr) {
+  const s = String(dateStr || '').trim();
+  const m = s.match(/^(\d{4})(?:[-/.](\d{1,2}))?(?:[-/.](\d{1,2}))?/);
+  if (!m) return 0;
+  const year = Number(m[1]);
+  const month = m[2] ? Math.min(12, Math.max(1, Number(m[2]))) : 0;
+  const day = m[3] ? Math.min(31, Math.max(1, Number(m[3]))) : 0;
+  return year * 10000 + month * 100 + day;
+}
+
 function moveFilterIndicator() {
   const dock = document.getElementById('pub-filters');
   const indicator = document.getElementById('pub-filter-indicator');
@@ -346,7 +356,7 @@ function renderEmptyAllegory(topHost, restHost, discoveryEl, countEl) {
   const controlsRow = document.querySelector('.pub-controls-row');
   if (controlsRow) controlsRow.style.display = 'none';
   if (discoveryEl) discoveryEl.style.display = 'none';
-  if (countEl) countEl.textContent = 'En edición';
+  if (countEl) countEl.textContent = '';
   restHost.innerHTML = '';
 
   topHost.innerHTML = `
@@ -565,8 +575,10 @@ function syncFromLocation() {
 async function bootstrap() {
   await initShell({ basePath: '../', activePage: 'publicaciones' });
   const rawPosts = await fetch(`../data/posts.json?t=${Date.now()}`).then((r) => r.json());
-  // Only expose published entries to public visitors (drafts remain hidden)
-  allPosts = rawPosts.filter((p) => p.status !== 'draft');
+  // Only expose published entries to public visitors, sorted newest-first by Fecha / Año
+  allPosts = rawPosts
+    .filter((p) => p.status !== 'draft')
+    .sort((a, b) => parseDateScore(b.date) - parseDateScore(a.date));
 
   populateYearSelector();
   if (allPosts.length) {
