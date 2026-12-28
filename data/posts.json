@@ -68,5 +68,23 @@
     ],
     "heroImage": "assets/img/posts/webs/mp-fortuna-bellucci/cover.jpg",
     "contentHtml": "<p>Recorrido visual del sitio principal y la sección de personajes/pistas diseñados para «La última noche de la fortuna Bellucci» (2024).</p>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>01 · Inicio</span><span>index.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p01-s01.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p01-s02.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p01-s03.jpg\" alt=\"Inicio\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n<div class=\"web-showcase\">\r\n  <div class=\"web-showcase__bar\"><span>02 · Personajes y Pistas</span><span>page1.html · 1440px</span></div>\r\n  <div class=\"web-showcase__stack\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p02-s01.jpg\" alt=\"Personajes y Pistas\" loading=\"lazy\">\r\n    <img src=\"../assets/img/posts/webs/mp-fortuna-bellucci/p02-s02.jpg\" alt=\"Personajes y Pistas\" loading=\"lazy\">\r\n  </div>\r\n</div>\r\n"
+  },
+  {
+    "id": "mistery-party-reactions",
+    "status": "published",
+    "format": "video",
+    "formatLabel": "Video",
+    "date": "2024-10",
+    "readingTime": "2 videos",
+    "title": "Mistery Party — Reactions: La última noche de la fortuna Bellucci",
+    "excerpt": "Dos piezas audiovisuales con el desenlace y las reacciones del público en «La última noche de la fortuna Bellucci».",
+    "tags": [
+      "Video",
+      "Edición",
+      "Murder Mystery Party"
+    ],
+    "heroImage": "assets/img/posts/mistery-party-reactions-hero-my781jir.jpg",
+    "contentHtml": "<h2>El Desenlace</h2><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/bellucci-desenlace.mp4\"></video></div><h2>Público en el desenlace</h2><div class=\"local-video-frame\"><video controls playsinline preload=\"metadata\" src=\"../assets/video/bellucci-publico-desenlace.mp4\"></video></div>",
+    "heroCaption": ""
   }
 ]
