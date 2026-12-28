@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "2026-cumple-augusto",
+    "status": "published",
+    "format": "design",
+    "formatLabel": "Diseño",
+    "date": "2026",
+    "readingTime": "Pieza gráfica",
+    "title": "Cumple Augusto — Tarjeta",
+    "excerpt": "Ensamble de tarjeta gráfica.",
+    "tags": [
+      "Diseño Gráfico",
+      "Tarjeta"
+    ],
+    "heroImage": "assets/img/posts/2026-cumple-augusto.jpg",
+    "contentHtml": "<figure class=\"design-showcase\"><img src=\"../assets/img/posts/2026-cumple-augusto.jpg\" alt=\"Tarjeta Cumple Augusto 2026\"></figure>",
+    "heroCaption": "Remix de recursos digitales de libre distribución."
+  }
+]
