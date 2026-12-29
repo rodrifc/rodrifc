@@ -971,6 +971,39 @@ body.world-publicaciones main {
   text-underline-offset: 3px;
 }
 
+/* Override hardcoded inline text/background colors pasted from Google Docs or Word */
+.pub-prose [style*="color"] {
+  color: inherit !important;
+}
+
+.pub-prose [style*="background"] {
+  background-color: transparent !important;
+}
+
+.pub-prose a,
+.pub-prose a [style*="color"] {
+  color: var(--accent) !important;
+}
+
+.pub-prose blockquote,
+.pub-prose blockquote [style*="color"] {
+  color: var(--pub-secondary) !important;
+}
+
+.pub-prose .pdf-download-box a.btn-primary {
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .pub-prose .pdf-download-box a.btn-primary {
+  color: #09090b !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pub-prose .pdf-download-box a.btn-primary {
+    color: #09090b !important;
+  }
+}
+
 .pub-prose blockquote {
   margin: 2rem 0;
   padding: 0.35rem 0 0.35rem 1.4rem;

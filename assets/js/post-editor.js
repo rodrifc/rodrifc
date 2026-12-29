@@ -387,6 +387,25 @@ function wireRichEditor() {
   surface.addEventListener('input', syncBodyFromEditor);
   source.addEventListener('input', syncBodyFromEditor);
 
+  // Strip hardcoded inline colors/backgrounds/fonts when pasting from Google Docs or Word
+  surface.addEventListener('paste', (e) => {
+    const html = e.clipboardData?.getData('text/html');
+    if (!html) return; // Let plain text paste naturally
+    e.preventDefault();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.body.querySelectorAll('script, style, meta, link').forEach((n) => n.remove());
+    doc.body.querySelectorAll('[style]').forEach((el) => {
+      el.style.removeProperty('color');
+      el.style.removeProperty('background');
+      el.style.removeProperty('background-color');
+      el.style.removeProperty('font-family');
+      if (!el.getAttribute('style')?.trim()) el.removeAttribute('style');
+    });
+    doc.body.querySelectorAll('[id^="docs-internal-guid"]').forEach((el) => el.removeAttribute('id'));
+    document.execCommand('insertHTML', false, doc.body.innerHTML);
+    syncBodyFromEditor();
+  });
+
   document.querySelectorAll('#rte-toolbar [data-cmd]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (htmlSourceMode) return;

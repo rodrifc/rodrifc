@@ -422,6 +422,20 @@
   pointer-events: none;
 }
 
+/* Keep pasted Google Docs / Word text readable in Dark & Light mode */
+.rte-surface [style*="color"] {
+  color: inherit !important;
+}
+
+.rte-surface [style*="background"] {
+  background-color: transparent !important;
+}
+
+.rte-surface a,
+.rte-surface a [style*="color"] {
+  color: var(--accent) !important;
+}
+
 .rte-surface h2 {
   font-family: "Lora", Georgia, serif;
   font-size: 1.55rem;
