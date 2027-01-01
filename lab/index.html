@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laboratorio — Rodrigo Cañas</title>
-  <meta name="description" content="Laboratorio interactivo de Rodrigo Cañas: Rompebloques y Texto a Voz Digital en MP3.">
+  <meta name="description" content="Laboratorio interactivo de Rodrigo Cañas: Rompebloques, Texto a Voz Digital en MP3 y optimizaciones de Ubuntu para Samsung Galaxy Book3 Pro en GitHub.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Laboratorio — Rodrigo Cañas">
   <meta property="og:description" content="Utilidades interactivas y juegos hechos para correr directo en el navegador.">
@@ -34,7 +34,7 @@
           </div>
           <div class="console-telemetry">
             <span id="console-active-mod">ACTIVO: ROMPEBLOQUES</span>
-            <span>MÓDULOS: 02</span>
+            <span>MÓDULOS: 03</span>
             <span>CANAS.COM.AR/LAB</span>
           </div>
         </div>
@@ -56,9 +56,15 @@
               <div class="cartridge__sub">Convertidor de texto y documentos a audio MP3 desde el navegador.</div>
             </button>
 
+            <button type="button" class="cartridge" role="tab" aria-selected="false" data-lab-tab="galaxybook">
+              <div class="cartridge__slot"><span>MÓDULO 03</span><span>GITHUB · LINUX</span></div>
+              <div class="cartridge__name">GALAXY BOOK3 PRO</div>
+              <div class="cartridge__sub">Optimizaciones de webcam 720p VA-API, RAPL 28W y ZRAM para Ubuntu.</div>
+            </button>
+
             <div class="bay-footer">
-              LABORATORIO · UTILIDADES Y JUEGOS<br>
-              Herramientas interactivas independientes del perfil y las publicaciones.
+              LABORATORIO · UTILIDADES, JUEGOS Y OPEN SOURCE<br>
+              Herramientas interactivas y repositorios técnicos independientes del perfil y las publicaciones.
             </div>
           </aside>
 
@@ -109,6 +115,90 @@
             <!-- Módulo 02: Texto a Voz Digital -->
             <div class="console-panel" id="panel-tts" role="tabpanel">
               <div id="tts-root"></div>
+            </div>
+
+            <!-- Módulo 03: Galaxy Book3 Pro · Ubuntu Fixes (GitHub) -->
+            <div class="console-panel" id="panel-galaxybook" role="tabpanel">
+              <div class="repo-header">
+                <div>
+                  <span class="eyebrow">MÓDULO 03 · CÓDIGO ABIERTO · GITHUB</span>
+                  <h1 class="section-title repo-title">GALAXY BOOK3 PRO · UBUNTU</h1>
+                  <p class="repo-subtitle">
+                    Capa de optimización de drivers y rendimiento en Ubuntu 26.10 para la <strong>Samsung Galaxy Book3 Pro 14&quot; (NP940XFT-AA1AR / 940XFG)</strong>. Resuelve el alto consumo de CPU/RAM de la webcam Intel IPU6, activa aceleración de video por hardware y desbloquea el presupuesto térmico real de 28 W.
+                  </p>
+                </div>
+                <span class="tts-engine-pill">GPL-2.0 · UBUNTU 26.10</span>
+              </div>
+
+              <div class="repo-metrics" aria-label="Resultados medidos en vivo">
+                <div class="repo-metric">
+                  <div class="repo-metric__label">CPU Webcam</div>
+                  <div class="repo-metric__val">21,8% → 9,4%</div>
+                  <div class="repo-metric__note">2,3× menos uso (720p VPP)</div>
+                </div>
+                <div class="repo-metric">
+                  <div class="repo-metric__label">libcamera 0.7.2</div>
+                  <div class="repo-metric__val">33 MB → 2,0 MB</div>
+                  <div class="repo-metric__note">Compilado en release (-O3)</div>
+                </div>
+                <div class="repo-metric">
+                  <div class="repo-metric__label">Límite RAPL PL1</div>
+                  <div class="repo-metric__val">15 W → 28 W</div>
+                  <div class="repo-metric__note">Gobernado por thermald</div>
+                </div>
+                <div class="repo-metric">
+                  <div class="repo-metric__label">Video Hardware</div>
+                  <div class="repo-metric__val">Intel VA-API</div>
+                  <div class="repo-metric__note">H.264 · HEVC · VP9 · AV1</div>
+                </div>
+              </div>
+
+              <div class="repo-grid">
+                <div class="repo-card">
+                  <div class="repo-card__tag">01 · WEBCAM IPU6 + OV02C10</div>
+                  <h2 class="repo-card__title">libcamera release + Intel VPP 720p</h2>
+                  <p class="repo-card__desc">
+                    Recompila <code>libcamera v0.7.2</code> con optimizaciones <code>-O3</code> y parchea <code>camera-relay</code> para convertir color en el motor dedicado <code>vapostproc</code> a <code>1280×720</code> (bajando el tráfico interno de 124 MB/s a 55 MB/s).
+                  </p>
+                </div>
+
+                <div class="repo-card">
+                  <div class="repo-card__tag">02 · GPU IRIS XE</div>
+                  <h2 class="repo-card__title">Aceleración Intel VA-API y v4l-utils</h2>
+                  <p class="repo-card__desc">
+                    Habilita codificación y decodificación por hardware para navegadores y videollamadas con <code>intel-media-va-driver-non-free</code>, además de sincronizar formatos de PipeWire/WirePlumber.
+                  </p>
+                </div>
+
+                <div class="repo-card">
+                  <div class="repo-card__tag">03 · ENERGÍA &amp; RENDIMIENTO</div>
+                  <h2 class="repo-card__title">Desbloqueo seguro de MSR PL1 a 28 W</h2>
+                  <p class="repo-card__desc">
+                    Elimina el techo artificial de 15 W del BIOS al iniciar y al salir de suspensión para que <code>thermald --adaptive</code> controle el TDP real del Core i7-1360P según el perfil activo.
+                  </p>
+                </div>
+
+                <div class="repo-card">
+                  <div class="repo-card__tag">04 · MEMORIA</div>
+                  <h2 class="repo-card__title">ZRAM comprimido con zstd</h2>
+                  <p class="repo-card__desc">
+                    Configura swap comprimido en RAM (<code>zstd</code>, prioridad 100) y parámetros de memoria de escritorio para mantener fluidez bajo multitarea exigente.
+                  </p>
+                </div>
+              </div>
+
+              <div class="repo-actions">
+                <a class="btn-primary repo-cta" href="https://github.com/rodrifc/galaxy-book3-pro-940xfg-ubuntu-fixes" target="_blank" rel="noopener noreferrer">
+                  Ver repositorio en GitHub ↗
+                </a>
+                <a class="btn-ghost repo-secondary" href="https://github.com/Andycodeman/samsung-galaxy-book-linux-fixes" target="_blank" rel="noopener noreferrer">
+                  Proyecto base (Andycodeman) ↗
+                </a>
+              </div>
+
+              <div class="tts-attribution">
+                Construido sobre <a href="https://github.com/Andycodeman/samsung-galaxy-book-linux-fixes" target="_blank" rel="noopener noreferrer">Andycodeman/samsung-galaxy-book-linux-fixes</a> (GNU GPL v2.0) · Incluye parches unificados (<code>.patch</code>), instalador y desinstalador reversibles.
+              </div>
             </div>
           </section>
         </div>

@@ -4,7 +4,8 @@ import { initTts } from './tts.js';
 
 const MOD_LABELS = {
   rompebloques: 'ACTIVO: ROMPEBLOQUES',
-  tts: 'ACTIVO: TEXTO A VOZ DIGITAL'
+  tts: 'ACTIVO: TEXTO A VOZ DIGITAL',
+  galaxybook: 'ACTIVO: GALAXY BOOK3 PRO · UBUNTU'
 };
 
 async function bootstrap() {
@@ -17,7 +18,8 @@ async function bootstrap() {
   const modLabel = document.getElementById('console-active-mod');
   const panels = {
     rompebloques: document.getElementById('panel-rompebloques'),
-    tts: document.getElementById('panel-tts')
+    tts: document.getElementById('panel-tts'),
+    galaxybook: document.getElementById('panel-galaxybook')
   };
 
   function selectTab(name) {
@@ -40,6 +42,8 @@ async function bootstrap() {
   const hash = window.location.hash.replace('#', '');
   if (hash === 'tts') {
     selectTab('tts');
+  } else if (hash === 'galaxybook' || hash === 'galaxy-book3-pro') {
+    selectTab('galaxybook');
   } else if (hash === 'rompebloques' || hash === 'arkanoid') {
     selectTab('rompebloques');
   }
